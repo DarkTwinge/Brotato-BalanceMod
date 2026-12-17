@@ -10,7 +10,7 @@ var shoot_projs_on_death = true
 
 func _ready() -> void :
 	_death_shoot_projectiles_behavior.init(self)
-	_all_attack_behaviors.push_back(_death_shoot_projectiles_behavior)
+	register_attack_behavior(_death_shoot_projectiles_behavior)
 
 func respawn() -> void :
 	.respawn()
@@ -30,6 +30,8 @@ func _on_Hurtbox_area_entered(hitbox: Area2D) -> void :
 	._on_Hurtbox_area_entered(hitbox)
 
 
+##This is the Primal version, switch to it if needed
+#func die(args: Entity.DieArgs = Utils.default_die_args) -> void :
 func die(args: = Entity.DieArgs.new()) -> void :
 	if Utils.get_scene_node()._wave_timer.time_left > 0.5:
 		cleaning_up = args.cleaning_up

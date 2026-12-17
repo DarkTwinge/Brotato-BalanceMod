@@ -8,6 +8,8 @@ func sum_scaling_stat_values(p_scaling_stats: Array, player_index: int) -> float
 		assert (scaling_stat[0] is int)
 		if scaling_stat[0] == Keys.stat_levels_hash:
 			value += RunData.get_player_level(player_index) * scaling_stat[1]
+		elif scaling_stat[0] == Keys.stat_evolution_hash:
+			value += abs(Utils.get_stat(scaling_stat[0], player_index)) * scaling_stat[1]
 		else:
 			value += Utils.get_stat(scaling_stat[0], player_index) * scaling_stat[1]
 			### Counts Contextual Flat-Stat Class Bonuses to apply to weapons that scale with those stats

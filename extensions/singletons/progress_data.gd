@@ -44,115 +44,114 @@ func check_for_available_dlcs() -> void :
 			"elite_turtle":"res://mods-unpacked/DarkTwinge-BalanceMod/elites/turtle.tscn",
 			"elite_spider_crab":"res://mods-unpacked/DarkTwinge-BalanceMod/elites/spider_crab.tscn"
 		}
-		for dlc in available_dlcs:
-			for elite in dlc.elites:
-				if elite.my_id in elite_scenes.keys():
-					elite.scene = load(elite_scenes[elite.my_id])
+		for elite in ZoneService.get_elites_from_zone(1):
+			if elite.my_id in elite_scenes.keys():
+				elite.scene = load(elite_scenes[elite.my_id])
 		
-		temp = load("res://dlcs/dlc_1/enemies/turtle/turtle_stats.tres")
+		temp = load("res://entities/units/enemies/abyss/elites/turtle/turtle_stats.tres")
 		temp.armor = 1												# 3
 		temp.armor_increase_each_wave = 0.75	# 0.5
 		temp.health_increase_each_wave = 750.0	# 700.0
 		
 		# Regular enemies
-		temp = load("res://dlcs/dlc_1/enemies/walrus/walrus_stats.tres")
+		temp = load("res://entities/units/enemies/abyss/basic/walrus/walrus_stats.tres")
 		temp.health = 45											# 40
 		temp.knockback_resistance = 0.87			# 0.9
 		
-		temp = load("res://dlcs/dlc_1/enemies/cool_walrus/cool_walrus_stats.tres")
+		temp = load("res://entities/units/enemies/abyss/basic/cool_walrus/cool_walrus_stats.tres")
 		temp.knockback_resistance = 0.87			# 0.9
 		
-		temp = load("res://dlcs/dlc_1/enemies/narwhal/narwhal_stats.tres")
+		temp = load("res://entities/units/enemies/abyss/basic/narwhal/narwhal_stats.tres")
 		temp.knockback_resistance = 0.87			# 0.9
 		
-		temp = load("res://dlcs/dlc_1/enemies/stargazer/stargazer_stats.tres")
+		temp = load("res://entities/units/enemies/abyss/basic/stargazer/stargazer_stats.tres")
 		temp.speed = 115											# 100
 		
-		temp = load("res://dlcs/dlc_1/enemies/spiky_lung/spiky_lung_stats.tres")
+		temp = load("res://entities/units/enemies/abyss/basic/spiky_lung/spiky_lung_stats.tres")
 		temp.health = 5												# 10
 		
-		temp = load("res://dlcs/dlc_1/enemies/vampire_squid/vampire_squid_stats.tres")
+		temp = load("res://entities/units/enemies/abyss/basic/vampire_squid/vampire_squid_stats.tres")
 		temp.health_increase_each_wave = 7.0	# 5.0
 
-		temp = load("res://dlcs/dlc_1/enemies/goblin_shark/goblin_shark_stats.tres")
+		temp = load("res://entities/units/enemies/abyss/basic/goblin_shark/goblin_shark_stats.tres")
 		temp.base_drop_chance = 0.02					# 0.01
 		
-		temp = load("res://dlcs/dlc_1/enemies/scaled_goblin_shark/scaled_goblin_shark_stats.tres")
+		temp = load("res://entities/units/enemies/abyss/basic/scaled_goblin_shark/scaled_goblin_shark_stats.tres")
 		temp.base_drop_chance = 0.02					# 0.01
 
 		# Vamp Squid
-		temp = load("res://dlcs/dlc_1/zones/abyss/017/unit_1.tres")
+		temp = load("res://zones/zone_2_abyss/017/unit_1.tres")
 		temp.additional_min_distance_from_player = 120.0		# 0.0
 		
 		# Looting Pig
-		temp = load("res://dlcs/dlc_1/enemies/looting_pig/looting_pig_stats.tres")
+		temp = load("res://entities/units/enemies/abyss/basic/looting_pig/looting_pig_stats.tres")
 		temp.knockback_resistance = 0.3				# 0.0
 	
 		## DESCRIPTION TWEAKS ##
-		temp = load("res://dlcs/dlc_1/enemies/pufferfish/pufferfish_item.tres")
+		temp = load("res://entities/units/enemies/abyss/basic/pufferfish/pufferfish_item.tres")
 		temp.behaviour_description = "NEW_PUFFERFISH_BEHAVIOUR_DESCRIPTION"
 		
 		## WAVE CHANGES ##
 		# Find all waves with Stargazers, Pufferfish, and Vampire Squid to replace them with my versions
-		for dlc in available_dlcs:
-			for zone in dlc.zones:
-				for wave in zone.waves_data:
-					for group in wave.groups_data:
-						for unit in group.wave_units_data:
-							print(unit.unit_scene.get_path())
-							if unit.unit_scene.get_path() == "res://dlcs/dlc_1/enemies/stargazer/stargazer.tscn":
-								unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/stargazer.tscn")
-							elif unit.unit_scene.get_path() == "res://dlcs/dlc_1/enemies/scaled_stargazer/scaled_stargazer.tscn":
-								unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/scaled_stargazer.tscn")
-							elif unit.unit_scene.get_path() == "res://dlcs/dlc_1/enemies/pufferfish/pufferfish.tscn":
-								unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/pufferfish.tscn")
-							elif unit.unit_scene.get_path() == "res://dlcs/dlc_1/enemies/vampire_squid/vampire_squid.tscn":
-								unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/vampire_squid.tscn")
-				for unit in zone.endless_enemy_scenes:
-					if unit.get_path() == "res://dlcs/dlc_1/enemies/stargazer/stargazer.tscn":
-						unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/stargazer.tscn")
-					elif unit.get_path() == "res://dlcs/dlc_1/enemies/scaled_stargazer/scaled_stargazer.tscn":
-						unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/scaled_stargazer.tscn")
-					elif unit.get_path() == "res://dlcs/dlc_1/enemies/pufferfish/pufferfish.tscn":
-						unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/pufferfish.tscn")
-					elif unit.get_path() == "res://dlcs/dlc_1/enemies/vampire_squid/vampire_squid.tscn":
-						unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/vampire_squid.tscn")
+##		for dlc in available_dlcs:
+##			for zone in dlc.zones:
+##				for wave in zone.waves_data:
+##					for group in wave.groups_data:
+##						for unit in group.wave_units_data:
+							#print(unit.unit_scene.get_path())
+##							if unit.unit_scene.get_path() == "res://entities/units/enemies/abyss/basic/stargazer/stargazer.tscn":
+##								unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/stargazer.tscn")
+##							elif unit.unit_scene.get_path() == "res://entities/units/enemies/abyss/basic/scaled_stargazer/scaled_stargazer.tscn":
+##								unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/scaled_stargazer.tscn")
+##							elif unit.unit_scene.get_path() == "res://entities/units/enemies/abyss/basic/pufferfish/pufferfish.tscn":
+##								unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/pufferfish.tscn")
+##							elif unit.unit_scene.get_path() == "res://entities/units/enemies/abyss/basic/vampire_squid/vampire_squid.tscn":
+##								unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/vampire_squid.tscn")
+##				for unit in zone.endless_enemy_scenes:
+##					if unit.get_path() == "res://entities/units/enemies/abyss/basic/stargazer/stargazer.tscn":
+##						unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/stargazer.tscn")
+##					elif unit.get_path() == "res://entities/units/enemies/abyss/basic/scaled_stargazer/scaled_stargazer.tscn":
+##						unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/scaled_stargazer.tscn")
+##					elif unit.get_path() == "res://entities/units/enemies/abyss/basic/pufferfish/pufferfish.tscn":
+##						unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/pufferfish.tscn")
+##					elif unit.get_path() == "res://entities/units/enemies/abyss/basic/vampire_squid/vampire_squid.tscn":
+##						unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/vampire_squid.tscn")
 		
 		# Wave 7, NM
-		temp = load("res://dlcs/dlc_1/zones/abyss/007/wave_7.tres")
+		temp = load("res://zones/zone_2_abyss/007/wave_7.tres")
 		temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/waves/DLC-NM-Wave7-FinalWalrusGroup.tres")
 		temp.groups_data.push_back(temp_2)		
 		
 		# Wave 10, Nightmare
-		temp = load("res://dlcs/dlc_1/zones/abyss/010/d6_group_2.tres")
+		temp = load("res://zones/zone_2_abyss/010/d6_group_2.tres")
 		temp.repeating = 1					# 10
 		temp.repeating_interval = 2	# 1
-		temp = load("res://dlcs/dlc_1/zones/abyss/010/d6_unit_2.tres")
+		temp = load("res://zones/zone_2_abyss/010/d6_unit_2.tres")
 		temp.min_number = 3					# 1
 		temp.max_number = 3					# 1 ( Turns ~8 seconds of a Walrus every second into two spawns of 3)
 		
 		# Wave 13 - Spawn single Egglord and Stargazer sooner
-		temp = load("res://dlcs/dlc_1/zones/abyss/013/d5_group_1.tres")
+		temp = load("res://zones/zone_2_abyss/013/d5_group_1.tres")
 		temp.spawn_timing = 34			# 40 (Egglord)
 
-		temp = load("res://dlcs/dlc_1/zones/abyss/013/d1_group_1b.tres")
+		temp = load("res://zones/zone_2_abyss/013/d1_group_1b.tres")
 		temp.spawn_timing = 28			# 30 (Stargazer)
 		
 		## Crash Zone - Adds single Curse Goblins to Waves 3 and 6
-		temp = load("res://zones/zone_1/003/wave_3.tres")
-		temp_2 = load("res://dlcs/dlc_1/zones/abyss/004/group_4b.tres")
+		temp = load("res://zones/zone_1_crash/003/wave_3.tres")
+		temp_2 = load("res://zones/zone_2_abyss/004/group_4b.tres")
 		temp.groups_data.push_back(temp_2)
-		temp = load("res://zones/zone_1/006/wave_6.tres")
+		temp = load("res://zones/zone_1_crash/006/wave_6.tres")
 		temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/waves/crashzone-wave6-seapigs.tres")		
 		temp.groups_data.push_back(temp_2)
 		
 		# Adds three pairs of Curse Goblins to Wave 13
-		temp = load("res://zones/zone_1/013/wave_13.tres")
+		temp = load("res://zones/zone_1_crash/013/wave_13.tres")
 		temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/waves/crashzone-wave13-seapigs.tres")
 		temp.groups_data.push_back(temp_2)
 		
 		# Wave 16: Replace the added '2 Flies' with 1 Fly and 1 Pufferfish
-		temp = load("res://zones/zone_1/016/group_1.tres") # Helmets + Buffers
+		temp = load("res://zones/zone_1_crash/016/group_1.tres") # Helmets + Buffers
 		temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/waves/wave16_fly.tres")
 		temp.wave_units_data.erase(temp_2)
 		temp_2 =load("res://mods-unpacked/DarkTwinge-BalanceMod/waves/DLC-wave16_pufferfish.tres")
@@ -161,28 +160,28 @@ func check_for_available_dlcs() -> void :
 		temp.wave_units_data.push_back(temp_2)
 		
 		# Wave 4 Lamprey now on DL1
-		temp = load("res://dlcs/dlc_1/zones/abyss/004/d5_group_1.tres")
+		temp = load("res://zones/zone_2_abyss/004/d5_group_1.tres")
 		temp.min_difficulty = 1
 		
 		# Wave 9 (NM)
-		temp = load("res://dlcs/dlc_1/zones/abyss/009/wave_9.tres")
+		temp = load("res://zones/zone_2_abyss/009/wave_9.tres")
 		temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/waves/DLC-NM-Wave9-VampSquidGroup.tres")
 		temp.groups_data.push_back(temp_2)
-		temp = load("res://dlcs/dlc_1/zones/abyss/009/d6_group_brainy_squid.tres")
+		temp = load("res://zones/zone_2_abyss/009/d6_group_brainy_squid.tres")
 		temp.spawn_timing = 24			# 10
 		
 		# Wave 14 (Nightmare)
-		temp = load("res://dlcs/dlc_1/zones/abyss/014/wave_14.tres")
+		temp = load("res://zones/zone_2_abyss/014/wave_14.tres")
 		temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/waves/DLC-NM-Wave14-EarlyWalrus.tres")
 		temp.groups_data.push_back(temp_2)
-		temp = load("res://dlcs/dlc_1/zones/abyss/014/d6_group_2.tres")
+		temp = load("res://zones/zone_2_abyss/014/d6_group_2.tres")
 		temp.prevent_if_elite = false		# true
 		temp.prevent_if_horde = false		# true
-		temp.spawn_timing = 11					# 10
+		temp.spawn_timing = 11					# 10* (1 now in Primal, reverting to my original Balance Mod version)
 		temp.repeating_interval = 14		# 15
 		
 		# Wave 18 (NM)
-		temp = load("res://dlcs/dlc_1/zones/abyss/018/d6_unit_2_scaled_anemone.tres")
+		temp = load("res://zones/zone_2_abyss/018/d6_unit_2_scaled_anemone.tres")
 		temp.min_number = 2		# 1
 		temp.max_number = 2		# 1
 
@@ -394,7 +393,6 @@ func check_for_available_dlcs() -> void :
 		# Sickle
 		temp = load("res://dlcs/dlc_1/weapons/melee/sickle/1/sickle_data.tres")
 		temp.can_be_looted = false
-		temp.add_to_chars_as_starting = [ ]
 		temp = load("res://dlcs/dlc_1/weapons/melee/sickle/2/sickle_2_data.tres")
 		temp.can_be_looted = false
 		temp = load("res://dlcs/dlc_1/weapons/melee/sickle/3/sickle_3_data.tres")
@@ -437,7 +435,6 @@ func check_for_available_dlcs() -> void :
 		# Flute
 		temp = load("res://dlcs/dlc_1/weapons/ranged/flute/1/flute_data.tres")
 		temp.value = 18					# 20
-		temp.add_to_chars_as_starting = [ "character_lucky", "character_glutton", "character_renegade", "character_jack", "character_golem", "character_soldier", "character_demon" ] 	# Removed Baby
 		temp = load("res://dlcs/dlc_1/weapons/ranged/flute/2/flute_2_data.tres")
 		temp.value = 40					# 45
 		temp = load("res://dlcs/dlc_1/weapons/ranged/flute/3/flute_3_data.tres")
@@ -511,9 +508,9 @@ func check_for_available_dlcs() -> void :
 		temp.text_key = "new_effect_gain_stat_end_of_wave"
 		
 		# Diver
-		temp = load("res://dlcs/dlc_1/characters/diver/diver_data.tres")
-		temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/diver-starting-crit.tres")
-		temp.effects.insert(3,temp_2)
+#		temp = load("res://dlcs/dlc_1/characters/diver/diver_data.tres")
+#		temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/diver-starting-crit.tres")
+#		temp.effects.insert(3,temp_2)
 		
 		# Druid
 		temp = load("res://dlcs/dlc_1/characters/druid/druid_data.tres")
@@ -538,14 +535,6 @@ func check_for_available_dlcs() -> void :
 		# Hiker
 		temp = load("res://dlcs/dlc_1/characters/hiker/hiker_data.tres")
 		temp.banned_item_groups = [ "stand_still" ]
-		temp_2 = load("res://dlcs/dlc_1/characters/hiker/effects/hiker_effect_3.tres")
-		temp.effects.erase(temp_2)		#	Remove -5 Speed
-		temp_2 = load("res://dlcs/dlc_1/characters/hiker/effects/hiker_effect_2.tres")
-		temp.effects.erase(temp_2)		# Remove +Speed Mod
-#		temp = load("res://dlcs/dlc_1/characters/hiker/effects/hiker_effect_1.tres")
-#		temp.value2 = 75							# 80 (Steps per HP)
-		temp = load("res://dlcs/dlc_1/characters/hiker/effects/hiker_effect_0.tres")
-		temp.value = 6								# 5
 		
 		## OTHER CHARACTER TEXT TWEAKS ##
 		# Builder
@@ -631,8 +620,9 @@ func check_for_available_dlcs() -> void :
 		temp.starting_weapons.push_back(temp_2)
 		temp_2 = load("res://dlcs/dlc_1/weapons/melee/brick/1/brick_data.tres")
 		temp.starting_weapons.push_back(temp_2)
-		# (Flute Removed Above)
-		
+		temp_2 = load("res://dlcs/dlc_1/weapons/ranged/flute/1/flute_data.tres")
+		temp.starting_weapons.erase(temp_2)
+
 		# Buccaneer
 		temp = load("res://dlcs/dlc_1/characters/buccaneer/buccaneer_data.tres")
 		temp_2 = load("res://weapons/melee/wrench/1/wrench_data.tres")
@@ -675,7 +665,9 @@ func check_for_available_dlcs() -> void :
 		# Cryptid
 		temp = load("res://items/characters/cryptid/cryptid_data.tres")
 		temp_2 = load("res://dlcs/dlc_1/weapons/ranged/flute/1/flute_data.tres")
-		temp.starting_weapons.push_back(temp_2)	
+		temp.starting_weapons.push_back(temp_2)
+		temp_2 = load("res://dlcs/dlc_1/weapons/melee/sickle/1/sickle_data.tres")
+		temp.starting_weapons.erase(temp_2)
 		
 		# Curious
 		temp = load("res://dlcs/dlc_1/characters/curious/curious_data.tres")
@@ -715,6 +707,8 @@ func check_for_available_dlcs() -> void :
 		temp = load("res://items/characters/entrepreneur/entrepreneur_data.tres")
 		temp_2 = load("res://dlcs/dlc_1/weapons/melee/brick/1/brick_data.tres")
 		temp.starting_weapons.push_back(temp_2)
+		temp_2 = load("res://dlcs/dlc_1/weapons/melee/sickle/1/sickle_data.tres")
+		temp.starting_weapons.erase(temp_2)
 		
 		# Explorer
 		temp = load("res://items/characters/explorer/explorer_data.tres")
@@ -722,6 +716,11 @@ func check_for_available_dlcs() -> void :
 		temp.starting_weapons.push_back(temp_2)
 		temp_2 = load("res://dlcs/dlc_1/weapons/melee/lute/1/lute_data.tres")
 		temp.starting_weapons.push_back(temp_2)
+		
+		# Farmer
+		temp = load("res://items/characters/farmer/farmer_data.tres")
+		temp_2 = load("res://dlcs/dlc_1/weapons/melee/sickle/1/sickle_data.tres")
+		temp.starting_weapons.erase(temp_2)
 		
 		# Gangster
 		temp = load("res://dlcs/dlc_1/characters/gangster/gangster_data.tres")
@@ -758,12 +757,13 @@ func check_for_available_dlcs() -> void :
 		temp_2 = load("res://dlcs/dlc_1/weapons/melee/spoon/1/spoon_data.tres")
 		temp.starting_weapons.push_back(temp_2)
 		
-		#
+		
 		# Masochist
-#		temp = load("res://items/characters/masochist/masochist_data.tres")
+		temp = load("res://items/characters/masochist/masochist_data.tres")
 #		temp_2 = load("res://dlcs/dlc_1/weapons/melee/spoon/1/spoon_data.tres")
 #		temp.starting_weapons.push_back(temp_2)		
-		#
+		temp_2 = load("res://dlcs/dlc_1/weapons/melee/sickle/1/sickle_data.tres")
+		temp.starting_weapons.erase(temp_2)
 		
 		# Multi-tasker
 		temp = load("res://items/characters/multitasker/multitasker_data.tres")
@@ -777,6 +777,11 @@ func check_for_available_dlcs() -> void :
 		temp = load("res://dlcs/dlc_1/characters/ogre/ogre_data.tres")
 		temp_2 = load("res://weapons/melee/knife/1/knife_data.tres")
 		temp.starting_weapons.push_back(temp_2)
+		
+		# Old
+		temp = load("res://items/characters/old/old_data.tres")
+		temp_2 = load("res://dlcs/dlc_1/weapons/melee/sickle/1/sickle_data.tres")
+		temp.starting_weapons.erase(temp_2)
 		
 		# One-armed
 		temp = load("res://items/characters/one_arm/one_arm_data.tres")
@@ -801,14 +806,20 @@ func check_for_available_dlcs() -> void :
 		# Saver
 		temp = load("res://items/characters/saver/saver_data.tres")
 		temp_2 = load("res://dlcs/dlc_1/weapons/melee/hiking_stick/1/hiking_stick_data.tres")
-		temp.starting_weapons.push_back(temp_2)	
+		temp.starting_weapons.push_back(temp_2)
+		temp_2 = load("res://dlcs/dlc_1/weapons/melee/sickle/1/sickle_data.tres")
+		temp.starting_weapons.erase(temp_2)
 		
 		# Sick
 		temp = load("res://items/characters/sick/sick_data.tres")
 		temp_2 = load("res://dlcs/dlc_1/weapons/ranged/javelin/1/javelin_data.tres")
 		temp.starting_weapons.push_back(temp_2)
-
+		temp_2 = load("res://dlcs/dlc_1/weapons/melee/sickle/1/sickle_data.tres")
+		temp.starting_weapons.erase(temp_2)
+		
 		# Vampire
 		temp = load("res://items/characters/vampire/vampire_data.tres")
 		temp_2 = load("res://dlcs/dlc_1/weapons/ranged/javelin/1/javelin_data.tres")
 		temp.starting_weapons.push_back(temp_2)
+		temp_2 = load("res://dlcs/dlc_1/weapons/melee/sickle/1/sickle_data.tres")
+		temp.starting_weapons.erase(temp_2)

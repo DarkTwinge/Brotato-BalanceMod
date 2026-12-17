@@ -8,7 +8,7 @@ signal became_full
 var is_full: bool = false
 
 onready var detection_zone = $DetectionZone
-var sprite_full = preload("res://dlcs/dlc_1/enemies/spiky_lung/spiky_lung_full.png")
+var sprite_full = preload("res://entities/units/enemies/abyss/basic/spiky_lung/spiky_lung_full.png")
 
 var _original_texture: Texture
 

@@ -1,8 +1,8 @@
 [gd_scene load_steps=14 format=2]
 
-[ext_resource path="res://dlcs/dlc_1/enemies/scaled_stargazer/scaled_stargazer_stats.tres" type="Resource" id=1]
+[ext_resource path="res://entities/units/enemies/abyss/basic/scaled_stargazer/scaled_stargazer_stats.tres" type="Resource" id=1]
 [ext_resource path="res://entities/units/enemies/enemy.tscn" type="PackedScene" id=2]
-[ext_resource path="res://dlcs/dlc_1/enemies/scaled_stargazer/scaled_stargazer.png" type="Texture" id=3]
+[ext_resource path="res://entities/units/enemies/abyss/basic/scaled_stargazer/scaled_stargazer.png" type="Texture" id=3]
 [ext_resource path="res://entities/units/enemies/attack_behaviors/spawning_attack_behavior.gd" type="Script" id=4]
 [ext_resource path="res://entities/units/enemies/attack_behaviors/enemy_charge_prep_animation.tres" type="Animation" id=5]
 [ext_resource path="res://mods-unpacked/DarkTwinge-BalanceMod/enemies/scaled_stargazer_movement_behavior.gd" type="Script" id=6]

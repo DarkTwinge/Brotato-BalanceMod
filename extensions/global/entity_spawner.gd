@@ -40,7 +40,10 @@ func _physics_process(_delta: float) -> void :
 func on_group_spawn_timing_reached(group_data: WaveGroupData) -> void :
 	if _cleaning_up:
 		return
-
+	_player_positions.resize(_players.size())
+	for i in _players.size():
+		_player_positions[i] = _players[i].global_position
+		
 	var max_enemies = int(_current_wave_data.max_enemies + ((RunData.get_player_count() - 1) * (_current_wave_data.max_enemies / 8.0)))
 	###
 	var enemy_limit_mods = (RunData.sum_all_player_effects(Keys.generate_hash("bm_max_enemy_limit")) / 100.0)
@@ -83,12 +86,24 @@ func on_group_spawn_timing_reached(group_data: WaveGroupData) -> void :
 		var residual_chance: = number_total - number_floored
 		var spawn_count: = (number_floored + 1) if Utils.get_chance_success(residual_chance) else number_floored
 
+		var edge_spawn_center
+		if group_data.spawn_edge_of_map_together:
+			edge_spawn_center = get_group_edge_spawn_pos(group_pos, group_data.spawn_at_player_vertically)
+			var spawn_pos
+			spawn_pos = edge_spawn_center + Vector2(rand_range( - 25, 25), rand_range( - 50, 50))
+			var group_request: = SpawnRequest.new(unit_wave_data.type, unit_wave_data.unit_scene, spawn_pos)
+			group_request.group_count = spawn_count
+			queue_to_spawn.push_back(group_request)
+			return
 		for i in spawn_count:
-			var spawn_pos = get_spawn_pos_in_area(group_pos, group_data.area, group_data.spawn_dist_away_from_edges, group_data.spawn_edge_of_map)
+			var spawn_pos
+
+			spawn_pos = get_spawn_pos_in_area(group_pos, group_data.area, group_data.spawn_dist_away_from_edges, group_data.spawn_edge_of_map, group_data.spawn_edge_of_map_together)
+
 			spawn_pos = get_spawn_pos_away_from_players(spawn_pos, group_pos, group_data, unit_wave_data)
 			if group_data.is_boss:
-				queue_to_spawn_bosses.push_back([unit_wave_data.type, unit_wave_data.unit_scene, spawn_pos])
+				queue_to_spawn_bosses.push_back(SpawnRequest.new(unit_wave_data.type, unit_wave_data.unit_scene, spawn_pos))
 			elif unit_wave_data.type == EntityType.ENEMY:
-				queue_to_spawn.push_back([unit_wave_data.type, unit_wave_data.unit_scene, spawn_pos])
+				queue_to_spawn.push_back(SpawnRequest.new(unit_wave_data.type, unit_wave_data.unit_scene, spawn_pos))
 			elif unit_wave_data.type == EntityType.NEUTRAL:
-				queue_to_spawn_trees.push_back([unit_wave_data.type, unit_wave_data.unit_scene, spawn_pos])
+				queue_to_spawn_trees.push_back(SpawnRequest.new(unit_wave_data.type, unit_wave_data.unit_scene, spawn_pos))

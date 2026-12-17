@@ -1,13 +1,15 @@
 # Overview
-More items are worth using; fewer choices are overpowered. Range and Luck stats are better; Armor is weaker. Mixed-weapon builds are easier to manage and more build styles are viable; Tier-4 weapons are cheaper. Several tweaks to make things feel better to use and encourage more varied gameplay. Tooltips are more accurate/detailed. Difficulty is similar, with the easiest runs made modestly harder and the hardest runs made a bit easier.
+No AI was used in the creation of this mod.
+
+More items are worth using; fewer choices are overpowered. Range and Luck stats are better; Armor is weaker. Several tweaks to make things feel better to use and encourage more varied gameplay. More build styles are viable; Tier-4 weapons are cheaper. Tooltips are more accurate/detailed. Difficulty is similar, with the easiest runs made modestly harder and the hardest runs made a bit easier.
 
 Below is a summary of major changes you should know about. (The detailed exact changes are further below: https://github.com/DarkTwinge/Brotato-BalanceMod/#full-changelog)
 
-_Note: Altered/New descriptions will currently not display for non-English languages._ (If anyone wants to help me make a translation set for another language, let me know! ~90 text keys, but most are simply tweaks of vanilla text which already has translations to reference.)
+_Note: Altered/New descriptions will currently not display for non-English languages._
 
 ## Change Summary
 ### Mechanics
-* Easier to have mixed-weapon builds: Odds for being offered an exact weapon you already have is higher the more weapon types you have. Additionally, shop weapon set favoring is now based on how many of that set you have (so a single off-set weapon doesn't impact your weapon pool as much).
+* {xxxx} Additionally, shop weapon set favoring is now based on how many of that set you have (so a single off-set weapon doesn't impact your weapon pool as much).
 * Armor is slightly less effective (~7% worse). Fewer items give negative Dodge.
 * Range gained/lost from level-ups & items is ~15% higher.
 * Other level-ups: Tier 2-4 Luck is stronger; Tier-1 Harvesting dropped to 4; weaker Tier-4 level-ups are more worthwhile.
@@ -47,23 +49,22 @@ Tons of items receive small buffs or nerfs: overall more items are useful in mor
 ### Characters
 As with items, the goal is not for characters to be equal strength. The focus is instead on making the easiest options less 'free', as well as tweaks to make decisions more interesting and characters more variable.
 
-* (DLC) Druid reworked to care more about poisoned fruit.
-* (DLC) Creature reworked to have stronger curses rather than weapon scaling.
+* (Abyss) Druid reworked to care more about poisoned fruit.
+* (Abyss) Creature reworked to have stronger curses rather than weapon scaling.
 * Mage can better run an Engineering build (turrets + Sausage) and also handles Gun builds better (extra Sausage). Engineer can better combo with Elemental Damage.
 * Lucky and Speedy now care more about raising their thematic stats. Soldier cares more about Pickup Range.
 * Crazy now works with Crossbows properly; Brawler works with Claw properly.
-* Fisher, Hiker, Baby, One-armed, and Farmer get modest buffs.
+* Baby gets modest buffs.
 * Masochist, Knight, Doctor, Loud, Renegade, Bull, Cryptid, Entrepreneur, Explorer, Demon, King, Mutant, Gladiator, Engineer, Sick, and Brawler receive nerfs.
 * Shops offers fewer completely worthless items, and starting weapons are more varied & appropriate.
-* Most forced starting weapons (e.g. Wildling, Crazy) are removed, making your chosen starter more meaningful.
 
 ### Enemies & Waves
 * Late-game Elites have 20% more health.
-* (DLC) Pufferfish now spawn 4 projectiles when killed by melee (instead of 0).
-* (DLC) Stargazers are now stronger when you kill their Incubators first, and make a sound upon entering an Incubator.
-* (DLC) Spider Crab Elite summons harder to deal with. Turtle Elite attacks sooner and is tankier.
-* (DLC) Guaranteed Seapigs now spawn on the Crash Zone map, letting you opt into Curse.
-* Vampire Squids (DLC) are more threatening; Fly enemies have more HP late game.
+* (Abyss) Pufferfish now spawn 4 projectiles when killed by melee (instead of 0).
+* (Abyss) Stargazers are now stronger when you kill their Incubators first, and make a sound upon entering an Incubator.
+* (Abyss) Spider Crab Elite summons harder to deal with. Turtle Elite attacks sooner and is tankier.
+* (Abyss) Guaranteed Seapigs now spawn on the Crash Zone map, letting you opt into Curse.
+* Vampire Squids (Abyss) are more threatening; Fly enemies have more HP late game.
 * Gobbler gains more HP as it evolves but doesn't slow down as much.
 * Hivemind/Colossus Elite slightly nerfed.
 * Mantis Elite tweaked to be more unique and slightly harder. Butcher Elite attacks are harder to run from.
@@ -114,7 +115,6 @@ If you'd like to directly support my ability to make and maintain mods like this
 * **Duct Tape:** Price 20->18
 * **Fertilizer:** Price 15->17; Harvesting 8 -> 7
 * **Fresh Meat:** Removed from the game. _[Having three separate tier-1 items that give +2% Lifesteal is unnecessary.]_
-* **Gentle Alien:** Price 30->32
 * **Glasses:** Price 20->21; Range 20 -> 25
 * **Gummy Berserker:** Price 25->24; Range 25 -> 30
 * **Head Injury:** Damage 6% -> 7%; -8 Range --> -2% Speed _[Swapped downside with Helmet so that this doesn't mirror Cyclops worm so directly.]_
@@ -139,7 +139,7 @@ If you'd like to directly support my ability to make and maintain mods like this
 * **Ugly Tooth:** Slow Per Hit 5% -> 7% (Still maxes at 20%); Speed -3% -> -2%
 * **Weird Food:** Price 20->24; Dodge -2% --> Speed -2%
 * **Weird Ghost:** Price 12->11; Starting HP Next Wave -100% -> -90% (which now also goes down further when cursed)
-#### DLC
+#### The Abyss
 * **Corrupted Shard:** Price 12->15; Curse 1 -> 2; Damage 3% -> 4% _[Now a bit more of an actual entry-point into Curse rather than incidental.]_
 * **Feather:** Price 18->19
 * **Penguin:** Price 25->28; Base HP Regen 1 -> 0; HP Regen Per Consumable 1 -> 2; Limit 3 -> 2
@@ -195,7 +195,7 @@ If you'd like to directly support my ability to make and maintain mods like this
 * **Wheelbarrow:** Price 40->38
 * **Whetstone:** Price 40->42
 * **White Flag:** Price 40->30; Harvesting 5 -> 6; Now also reduces the Enemy Limit before despawning begins (100->80 for single-player) _[Aiming to give another way for reduced enemies to actually be a good thing by making swarms of enemies, especially Hordes, less dense.]_
-#### DLC
+#### The Abyss
 * **Bait:** Fixed Cursed Bait to only spawn one set of Lampreys
 * **Bone Dice:** Price 30->27; Chance to proc +1 Damage% 50% -> 60%
 * **Cauldron:** +20 Damage% for 2 seconds -> +25 Damage% for 3 seconds; Pickup Range +50% -> +40%; Now tagged for 'consumables'
@@ -251,7 +251,7 @@ If you'd like to directly support my ability to make and maintain mods like this
 * **Wheat:** Price 85->82; Harvesting 10 -> 15
 * **Wings:** Range 30 -> 33
 * **Wisdom:** Price 85->76
-#### DLC
+#### The Abyss
 * **Ball and Chain (Cursed):** Weapon Cooldown Floor ~0.35s -> ~0.5s
 * **Crystal:** Price 65->52; Engineering -2 --> Max HP -2 _[Engineering builds rarely care about Attack Speed anyway, so it gets an appropriate real downside while being cheaper to compensate.]_
 * **Goblet:** Price 70->69; Chance of heal per kill 15% -> 12%
@@ -259,7 +259,7 @@ If you'd like to directly support my ability to make and maintain mods like this
 * **Lighthouse:** Fog Visibility +100% -> +30%
 * **Mirror:** Price 60->57
 * **Starfish:** Price 75->68
-* **Sunken Bell:** Price 65->42; Explosion Size 600% -> 700%
+* **Sunken Bell:** Price 50->42; Explosion Size 600% -> 700%
 
 ### Tier-4
 * **Diploma:** XP Gain +50% -> +60%
@@ -288,7 +288,7 @@ If you'd like to directly support my ability to make and maintain mods like this
 * **Scapegoat:** Price 110->100
 * **Spider:** Price 110->102; Attack Speed Per Different Weapon 6% -> 8%; Damage 12% -> 8%
 * **Wolf Helmet:** Price 90->95; Additional Downside of -5 Harvesting
-#### DLC
+#### The Abyss
 * **Ashes:** Range 100 -> 80
 * **Axolotl:** Price 130->115
 * **Kraken's Eye:** Price 110->105
@@ -319,7 +319,7 @@ If you'd like to directly support my ability to make and maintain mods like this
 * **Stick:** Base Damage 8/9/10/12 -> 7/8/10/17; Tier-4 Damage-Per-Stick 10 -> 9 _[Tier-4 has the same damage with 6 sticks but is stronger with fewer sticks, giving more room to switch your build out of Sticks if desired.]_
 * **Sword:** Tier-4 Cooldown 0.98s -> 0.91s
 * **Thief Dagger:** Knockback 2 -> 0 (All Tiers); Tier-4 Crit Chance 40% -> 35%
-#### DLC
+#### The Abyss
 * **Anchor:** Price 48/90/175 -> 39/74/133; Tier-4 Damage Scaling From Curse 125% -> 140%
 * **Brick:** Can no longer break during Wave 1; Breaking SFX slightly louder
 * **Hiking Pole:** Steps Needed For Range Increase 70/60/50/40 -> 60/55/50/40
@@ -344,7 +344,7 @@ If you'd like to directly support my ability to make and maintain mods like this
 - **Shredder:** (Firing SFX slightly quieter)
 - **SMG:** (Firing SFX slightly quieter)
 - **Sniper Gun:** Price 115/245 -> 108/191; Ranged Damage Scaling 100%(All) -> 250%/350%; Tier-4 Crit Chance 20% -> 25%; Range 800/1000 -> 600/700;  _[Given that it's in the Gun Set, it should at least passably scale from Ranged Damage and fit into a Gun build - even with these scaling amounts, it still scales worse than a Pistol. Meanwhile it's a weapon that scales off Range, so it shouldn't have so much base Range that adding more is irrelevant.]_
-#### DLC
+#### The Abyss
 - **Harpoon Gun:** Melee Damage Scaling 100%(All) -> 75%/85%/100%; Piercing 3/4/5 -> 3/4/6; Max Range 800/850/900 -> 750/825/900; Price 50/105/220 -> 46/90/160 _[Better differentiates the tiers while nerfing the powerful lower-tier scaling a bit.]_
 - **Flute:** Price 20/45/80/165 -> 18/40/79/149
 
@@ -358,17 +358,15 @@ If you'd like to directly support my ability to make and maintain mods like this
 * **Beast Master:** Can no longer be offered Range or Attack Speed levelup options; Can no longer be offered Crystal, Coffee, Community Support, Retromation's Hoodie, Statue, Banner, Gummy Berserker, Seashell, or Spider
 * **Brawler:** Range Modifications now reduced by 50%; Range -50 -> -140 (-70); Unarmed Attack Speed Bonus 50% -> 40%; Now applies their +AttackSpeed Bonus to weapons that scale with Attack Speed (Claw); Can no longer be offered Ranged Damage levelup options; Can no longer be offered Catling Gun _[In addition to directly nerfing a strong character, the idea here is to make being really close-ranged more of a requirement, giving the character a more unique feel.]_
 * **Bull:** HP Regen Modifications +50% -> +33%; Max HP +20 -> +15; Starting HP Regen 15 -> 12; Base Damage 30 -> 25; Explosion Damage Scaling 300% -> 250%; Can no longer be offered Attack Speed, Range, or Lifesteal levelup options; Can no longer be offered Triangle of Power, Retromation's Hoodie, Statue, Banner, Gummy Berserker, or Spider
-* **Chunky**: Can no longer be offered Lifesteal levelup options; Can no longer be offered Esty's Couch, Doc Moth, or Jet Pack
-* **Crazy:** No longer starts with a Knife; Now applies their +Range Bonus to weapons that scale with Range (Crossbow & Sniper Rifle); Starting Dodge -30% -> -15% _[If this isn't going to be -100%, it might as well be an amount you can pull out of the deficit if you really want to, especially with Claw & Crossbow Sets giving Dodge]_; Starting Ranged Damage -10 -> -15 _[Prevents Crossbows from being overly strong]_; Starting Engineering -10 -> -15 _[To complete the pattern]_
+* **Chunky**: Can no longer be offered Lifesteal levelup options; Can no longer be offered Esty's Couch or Jet Pack
+* **Crazy:** Now applies their +Range Bonus to weapons that scale with Range (Crossbow & Sniper Rifle); Starting Dodge -30% -> -15% _[If this isn't going to be -100%, it might as well be an amount you can pull out of the deficit if you really want to, especially with Claw & Crossbow Sets giving Dodge]_; Starting Ranged Damage -10 -> -15 _[Prevents Crossbows from being overly strong]_; Starting Engineering -10 -> -15 _[To complete the pattern]_
 * **Cryptid:** Bonus XP/Gold Per Living Tree 12 -> 10; No longer favored to find Lumberjack Shirt; Can no longer be offered  Lifesteal levelup options
 * **Cyborg:** Now makes a distinct sound effect when switching from Ranged Damage to Engineering mode
 * **Demon:** Materials to 1 HP Ratio 13 -> 14
 * **Doctor:** Harvesting 5 -> 0; Starting HP Regen 5 -> 3
-* **Engineer:** No longer starts with a Wrench; Starting Engineering 10 -> 6; Elemental Damage Penalty -50% -> -20% _[Allows Engineer to lean into a mixed Engineering+Elemental build if desired, and makes more sense for Plank as a starting weapon.]_
+* **Engineer:** Starting Engineering 10 -> 6; Elemental Damage Penalty -50% -> -20% _[Allows Engineer to lean into a mixed Engineering+Elemental build if desired, and makes more sense for Plank as a starting weapon.]_
 * **Entrepreneur:** Shop Prices -25% -> -20%; Can no longer be offered Piggy Bank.
 * **Explorer:** Starting Trees: 12 -> 11
-* **Farmer:** Now starts with a Garden _[A flavorful buff to a character that's more impacted by nerfs to early Harvesting than most, and one that is most relevant for their weaker, non-Pruner builds.]_
-* **Fisher:** Extra HP 5 -> 8
 * **Ghost:** ; Can no longer be offered Armor levelup options
 * **Gladiator:** -30 Luck -> -40; Can no longer be offered Ranged Damage levelup options
 * **Golem:** Can no longer be offered Esty's Couch
@@ -380,9 +378,9 @@ If you'd like to directly support my ability to make and maintain mods like this
 * **Mage:** Now gets a 2nd Sausage when starting with non-Elemental weapons; -50% Engineering Mods -> -33% _[Vanilla partially adapted this change, but -50% is still oppressive for making this alt build work, while -33% is more in the 'hard-but-manageable' range.]_
 * **Masochist:** HP Regen 20 -> 15; Armor 8 -> 5; Can no longer be offered Triangle of Power or Crystal
 * **Mutant:** XP Needed For Level-up 66% -> 60% _[Evens things back out a bit now that +XP items are actually strong on this character.]_
-* **One-armed:** Now gains a 3-Set bonus for whichever weapon they have equipped (except for Legendary) _[A specialized buff to a difficult character that especially helps some of their worst starters like Shuriken.]_; Can no longer be offered Spider; Can no longer be offered lower-tier versions of your equipped weapon _[Very minor; swapping weapons is slightly easier.]_
+* **One-armed:** Can no longer be offered Spider; Can no longer be offered lower-tier versions of your equipped weapon _[Very minor; swapping weapons is slightly easier.]_
 * **Pacifist:** Now also favored to find Dodge items; Can no longer be offered Engineering levelup options; Can no longer be offered Whistle or Bot-o-mine.
-* **Ranger:** No longer starts with a Pistol; Can no longer be offered Melee Damage levelup options.
+* **Ranger:** Can no longer be offered Melee Damage levelup options.
 * **Renegade:** Additional Malus: +2% Items Price at the end of each wave. _[Renegade's early game is moderately challenging, while their late game tends to be quite easy. This ramps up the shop costs over time, which leaves the early game fairly similar but makes the later game less trivial.]_
 * **Sick:** Starting Lifesteal 25% -> 20%; No longer favored to find Lifesteal items; Can now find Tardigrade (as it now ignores self-damage); Can no longer be offered HP Regeneration levelup options; Can no longer be offered Esty's Couch
 * **Soldier:** 200% Pickup Range -> 125% _[Gives them some reason to care about Pickup Range items.]_
@@ -390,18 +388,15 @@ If you'd like to directly support my ability to make and maintain mods like this
 * **Streamer:** Now also favored to find Stand-still items.
 * **Vagabond:** Can no longer be offered Focus.
 * **Vampire:** Consumable Healing -100 -> -20 _[Allows healing from Elite Crates.]_; Can no longer be offered HP Regeneration levelup options; Can no longer be offered Tardigrade or Esty's Couch
-* **Wildling:** No longer starts with a Stick.
 * **Wounded:** Can no longer be offered Barricade or Duct Tape.
-* _[Initial weapon removals (Crazy, Ranger, Wildling, Engineer) make those characters more varied by making the starting weapon choice matter more, preventing the default fall-back option.]_
-### DLC
+### The Abyss
 * **Captain:** No longer favored to find XP Gain items. _[Their benefit is only about average, and Barnacle especially is sad for Captain.]_
 * **Chef:** Can no longer be offered Elemental Damage levelup options; Can no longer be offered Eyes Surgery.
 * **Creature:** No longer scales weapon damage with Curse; Now increases cursed equipment strength based on how much Curse stat you have; Now has higher minimum curse strength (-20% to +30% instead of -30% to +30%) _[This makes the character less about simply being OP with fast weapons and instead leans into curse in a more unique way.]_
-* **Diver:** Now starts with +10% Crit Chance
-* **Druid:** Max HP +5 -> No Extra HP; 33% Chance for any fruit to give +1 Luck -> 100% Chance for poisoned fruit to give +2 Luck; Can no longer be offered Lifesteal or HP Regeneration levelup options; Can no longer be offered Doc Moth or Esty's Couch _[This gives a risk/reward element to the poisoned fruit, making them a more unique aspect to interact with.]_
+* **Druid:** Max HP +5 -> No Extra HP; 33% Chance for any fruit to give +1 Luck -> 100% Chance for poisoned fruit to give +2 Luck; Can no longer be offered Lifesteal or HP Regeneration levelup options; Can no longer be offered Esty's Couch _[This gives a risk/reward element to the poisoned fruit, making them a more unique aspect to interact with.]_
 * **Dwarf:** Can no longer be offered Seashell or Improved Tools.
 * **Gangster:** Early Elites do less damage (see below).
-* **Hiker:** Gold Per 10 Steps 5 -> 6; Starting Speed -5% -> No Penalty; Speed Modifications +10% -> No Bonus; Can no longer be offered Stand-still Items
+* **Hiker:** Can no longer be offered Stand-still Items
 * **Ogre:** No longer favored to find Esty's Couch more often
 * **Sailor:** Dodge Cap 20% -> 25%; Can now be offered Dodge items. _[While Dodge is still not good on Sailor, it is usable enough that the items don't need to be completely unavailable.]_
 * **Sick:** Can no longer be offered Crystal.
@@ -428,7 +423,7 @@ If you'd like to directly support my ability to make and maintain mods like this
 + **Fly:** Base HP 15 -> 1; HP Per Wave 4 -> 9 _[Similar HP early, more HP late.]_
 + **Tentacle:** Item Crate Drop Chance 2% -> 3%
 + **Horned Spitter (Nightmare):** Projectile Speed 600 -> 550; Minimum Range 0 -> 165; Movement Speed 200 -> 190 _[Lets you approach melee range a little more safely, especially if you back them into an edge.]_
-+ **Dread Magician (Nightmare):** Base HP 15 -> 2; HP Per Wave 8 -> 5 _[This gives them slightly less HP than regular Magicians, rewarding careful play more; they still have more Speed, double the projectiles, and spawn in groups of 5 instead of 3. Also less punishing for random damage sources such as Pets and Structures.]_
++ **Dread Magician (Nightmare):** Base HP 15 -> 2; HP Per Wave 8 -> 4 _[This gives them slightly less HP than regular Magicians, rewarding careful play more; they still have more Speed, double the projectiles, and spawn in groups of 5 instead of 3. Also less punishing for random damage sources such as Pets and Structures.]_
 + **Corrupted Buffer (Nightmare):** Damage Increase Per Wave 1.0 -> 0.7 _[This is a support enemy, they shouldn't be doing real contact damage on their own.]_
 + **Looter:** Knockback Resistance 0% -> 30% _[Makes high knockback less of a downside when trying to kill Loot Goblins.]_
 + **Small Charger:** Knockback Resistance 80% -> 75%
@@ -439,7 +434,7 @@ If you'd like to directly support my ability to make and maintain mods like this
 + **Mad Slasher (Nightmare):** Knockback Resistance 90% -> 87%
 + **Lamprey Fish:** Knockback Resistance 95% -> 93%
 + _[The base game mostly implemented my knockback tweaks, but it still felt difficult for Knockback to be impactful so I go a small step further.]_
-#### DLC
+#### The Abyss
 + **Pufferfish:** Now fires 4 projectiles when killed by a melee hit _[This was the original behavior in beta. It means they are no longer irrelevant for a melee build, while still giving you safe angles to approach from.]_
 + **Stargazer:** Base Speed 100 -> 115; Boosted HP (When you destroy their Incubator) 150% -> 200%; Boosted Speed 250% -> 280%; SFX is now louder and always plays when a vat is entered (but not when you destroy a vat) _[Makes it more of a downside to kill the Incubator first, rewarding careful play.]_
 + **Scaled Stargazer (Nightmare):** SFX is now a deeper growl compared to regular Stargazers, is louder, and always plays when a vat is entered (but not when you destroy a vat)
@@ -452,15 +447,13 @@ If you'd like to directly support my ability to make and maintain mods like this
 + **Narwhal:** Knockback Resistance 90% -> 87%
 
 ### Wave Spawns: Crash Zone
-* **(DLC) Waves 3, 6, and 13:** Now have guaranteed Seapig spawns (similar to Waves 4, 5, and 16 on The Abyss), giving more opportunity to opt into Curse on this map.
+* **(Abyss) Waves 3, 6, and 13:** Now have guaranteed Seapig spawns (similar to Waves 4, 5, and 16 on The Abyss), giving more opportunity to opt into Curse on this map.
 * **Wave 4 (Nightmare):** The first two Horned Flys (of eight total) are now Regular Flys.
-* **Wave 6 (Nightmare):** The starting group of Eggs now spawn exactly 2 instead of randomly 2 or 3.
-* **(DLC) Wave 7 (Nightmare):** Added an additional Walrus that spawns with 8 seconds left.
 * **Wave 12:** Mummy Spawns 10 -> 16 _[For comparison, Wave 11 averages 32.5 Mummies.]_
 * **Wave 14:** Helmet Spawns 108 -> 85; Basics spawn earlier (Makes the first ~15s a bit less empty, total 120->130 Basics); Single Magician Spawns 1-2 x6 -> 1-1 x6 _[Removes the variance which removes the chance for an especially unlucky wave, and makes it so _most_ of the fireball hurlers come from the Wizard Hats which you have more control over.]_
 * **Wave 15:** Helmet Spawns 114 -> 95
 * **Wave 16:** 2 Flies added to each group of Helmets + Buffers (28 total); Helmet Groups a bit more spread out (500->725) _[Aiming to make them less trivially smashed by melee quickly]_; 2 additional groups of 1 Bruiser + 1 Armored Bruiser spawn, and they show up 10 seconds earlier (18 -> 22 total)
-* **(DLC) Wave 16:** One of the added Flies is replaced with a Pufferfish.
+* **(Abyss) Wave 16:** One of the added Flies is replaced with a Pufferfish.
 * **Wave 16 (Nightmare):** Horned Flys now only spawn every 2 seconds during the last ~15s of the wave instead of every 1 second.
 * **Wave 18 (Nightmare):** Corrupted Buffer spawns 3.5x8 -> 2x8 _[Something you can more strategically play around instead of being a mess you can't really control.]_
 * **Wave 20:** Added additional Basics (5 every 5s = 80 total) and Fins (5 every 6s = 65 total), primarily to help out effects which are based on enemy/material counts (but also makes things a bit harder, especially for Ranged builds).
@@ -468,10 +461,11 @@ If you'd like to directly support my ability to make and maintain mods like this
 * **Wave 14 & 15 Hordes:** Added 4 single Magician spawns alongside 4 single Wizard Hats (Spawners) spread out over the last ~1/2 of the wave; Made the added Helmets in the 2nd half spawn on the edges of the map (with slightly fewer Helmets spawned); Made the Horde additions identical for 14 & 15; Removed one group of Basic Aliens to make more room for the others. _[Aiming to make these Horde waves feel as threatening as Elite fights are.]_
 ### Wave Spawns: The Abyss
 * **Wave 4:** The Lamprey now appears on Danger Level 1+ instead of only DL5. _[This is a way to learn the enemy pattern more safely instead of having to take Bait.]_
+* **Wave 7 (Nightmare):** Added an additional Walrus that spawns with 8 seconds left.
 * **Wave 9 (Nightmare):** The first two Brainy Squids are now regular Vampire Squids.
 * **Wave 10 (Nightmare):** 9 single Walrus spawns over each of the final 9 seconds -> Two groups of 3 Walrus spawn at 9 seconds and 7 seconds _[Fixes the spawns so Jack doesn't get all of them, and front-loads them to be slightly more threatening.]_
 * **Wave 13:** Stargazer spawn timing 30s -> 28s; Egglord spawn timing 40s -> 34s _[Spawns the one egg-layer earlier so it shows up soon enough to matter.]_
-* **Wave 14 (Nightmare):** Added 3 Walrus spawns during the first 10 seconds so it's no longer so empty to start. _[Nightmare removes the D5 Walrus spawns during this period and replaces them with nothing.]_ The 4 Cool Walrus spawns are now also present during Horde and Elite waves. Cool Walrus spawn timing slightly tweaked (the first one 1s later; third and fourth slightly earlier). _[Vanilla makes this wave *easier* than D5, because it removes a bunch of Walrus spawns and replaces them with nothing.]_
+* **Wave 14 (Nightmare):** Added 3 Walrus spawns during the first 10 seconds so it's no longer so empty to start. The 4 Cool Walrus spawns are now also present during Horde and Elite waves. Cool Walrus spawn timing tweaked (reverting the vanilla change made with Primal Dread as I feel having regular Walruses first then Cool Walruses later is a better flow). _[Vanilla made this wave *easier* than D5, because it removes a bunch of Walrus spawns and replaces them with nothing.]_
 * **Wave 18 (Nightmare):** Firemane Anenomes now spawn in groups of 2 instead of 1. (1x3 spawns -> 2x3)
 
 
@@ -505,7 +499,7 @@ If you'd like to directly support my ability to make and maintain mods like this
 * **Well-rounded:** Added Ghost Axe; Removed Ghost Flint
 * **Wildling:** Removed Sharp Tooth _[Doesn't benefit from Wildling's ability.]_
 * **Wounded:** Added Claw, Lightning Shiv, Crossbow, Shuriken, Revolver; Removed Spiky Shield, Chopper, Fist, Quarterstaff, SMG
-#### DLC
+#### The Abyss
 * **Baby:** Added Lute, Brick; Removed Flute
 * **Buccaneer:** Added Plank, Wrench, Revolver
 * **Builder:** Added Icicle
@@ -576,3 +570,10 @@ These changes were originally made for Balance Mod but are now implemented into 
 - Garden cooldowns now show a decimal when applicable. Weapons with very low cooldowns (such as SMG or Minigun) now show an extra decimal place in their cooldown for better accuracy. Fixed cooldown visual for the fastest weapons. Bugfixed Multi-tasker cooldown randomization so it isn't so extreme.
 - Stats now update properly on shop reroll for Saver.
 - Fighting Stick & Plasma Sledgehammer renamed.
+
+- Doc Moth no longer offered to characters it does nothing for
+- One-armed: Now gains a partial Set bonus for whichever weapon they have equipped
+- Sunken Bell price
+- Fisher, Diver, Hiker, Farmer buffs
+
+* **Wave 6 (Nightmare):** The starting group of Eggs now spawn exactly 2 instead of randomly 2 or 3.

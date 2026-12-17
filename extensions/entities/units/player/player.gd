@@ -22,9 +22,18 @@ func take_damage(value: int, args:TakeDamageArgs) -> Array:
 		var is_dodge = dmg_value_result.dodged
 		var is_protected = dmg_value_result.protected
 
-		var dmg_taken = clamp(full_dmg_value, 0, current_stats.health)
-		current_stats.health = max(0.0, current_stats.health - full_dmg_value) as int
-		emit_signal("health_updated", self, current_stats.health, max_stats.health)
+		var dmg_taken: = 0
+		var lethal_overflow: = 0
+		var materials_depleted: = false
+
+		if uses_materials_as_health():
+			dmg_taken = int(clamp(full_dmg_value, 0, RunData.get_player_gold(player_index)))
+			materials_depleted = _take_materials_damage(full_dmg_value)
+		else:
+			dmg_taken = clamp(full_dmg_value, 0, current_stats.health)
+			lethal_overflow = max(0, full_dmg_value - current_stats.health) as int
+			current_stats.health = max(0.0, current_stats.health - full_dmg_value) as int
+			emit_signal("health_updated", self, current_stats.health, max_stats.health)
 
 		if dodgeable:
 			disable_hurtbox()
@@ -82,9 +91,20 @@ func take_damage(value: int, args:TakeDamageArgs) -> Array:
 					explode(_explode_when_below_hp_stats[effect], effect, nb_explosions)
 					_explode_when_below_hp_triggers[effect] -= 1
 
+			if not _slow_time_when_below_hp_triggered:
+				for slow_time_effect in RunData.get_player_effect(Keys.slow_time_when_below_hp_hash, player_index):
+					if current_stats.health <= max_stats.health * (slow_time_effect[2] / 100.0):
+						EntityService.slow_enemy_time(1.0 - slow_time_effect[0] / 100.0, slow_time_effect[1])
+						_slow_time_when_below_hp_triggered = true
+
 			var temp_stats_on_hit_effect = RunData.get_player_effect(Keys.temp_stats_on_hit_hash, player_index)
 			for temp_stat_on_hit in temp_stats_on_hit_effect:
 				TempStats.add_stat(temp_stat_on_hit[0], temp_stat_on_hit[1], player_index)
+
+			if RunData.get_player_effect_bool(Keys.time_shift_on_hit_hash, player_index):
+				_start_time_shift()
+
+			release_spines_on_hit()
 
 			if _health_regen_timer.is_stopped():
 				_health_regen_timer.start()
@@ -104,15 +124,16 @@ func take_damage(value: int, args:TakeDamageArgs) -> Array:
 
 		SoundManager2D.play(sound, global_position, 0, 0.2, true)
 
-		if current_stats.health <= 0:
-			Utils.default_die_args.from = args.from
-			Utils.default_die_args.knockback_vector = Vector2.ZERO
-			Utils.default_die_args.cleaning_up = false
-			Utils.default_die_args.enemy_killed_by_player = false
-			Utils.default_die_args.killed_by_player_index = - 1
-			Utils.default_die_args.killing_blow_dmg_value = 0
-			Utils.default_die_args.is_burning = false
-			die(Utils.default_die_args)
+		if materials_depleted or (current_stats.health <= 0 and not absorb_lethal_damage_with_materials(lethal_overflow)):
+			_die_args_unit.from = args.from
+			_die_args_unit.knockback_vector = Vector2.ZERO
+			_die_args_unit.cleaning_up = false
+			_die_args_unit.enemy_killed_by_player = false
+			_die_args_unit.killed_by_player_index = - 1
+			_die_args_unit.killing_blow_dmg_value = 0
+			_die_args_unit.is_burning = false
+			_die_args_unit.is_bullet_hell = false
+			die(_die_args_unit)
 
 		emit_signal(
 			"took_damage", 
@@ -159,6 +180,12 @@ func on_weapon_wanted_to_break(weapon: Weapon, gold_dropped: int) -> void :
 		return
 
 	emit_signal("wanted_to_spawn_gold", gold_dropped, weapon.global_position, 300)
+
+	var dlc_data = ItemService.get_dlc_data_by_id("primal_dread")
+	if dlc_data != null:
+		var weapon_data: WeaponData = RunData.get_player_weapons_ref(player_index)[weapon.weapon_pos]
+		dlc_data.refund_weapon_meca_parts(weapon_data, player_index)
+
 	var _r = RunData.remove_weapon_by_index(weapon.weapon_pos, player_index)
 
 	current_weapons.erase(weapon)
@@ -167,7 +194,7 @@ func on_weapon_wanted_to_break(weapon: Weapon, gold_dropped: int) -> void :
 		if current_weapon.weapon_pos > weapon.weapon_pos:
 			current_weapon.weapon_pos -= 1
 	
-	# -15 -> -10
+	# -15 -> -8
 	SoundManager.play(Utils.get_rand_element(WeaponService.breaking_sounds), - 8, 0.1, true)
 
 	weapon.queue_free()

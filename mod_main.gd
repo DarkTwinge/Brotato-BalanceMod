@@ -10,16 +10,13 @@ func _init(modLoader = ModLoader):
 	# Adds version number to title screen
 	ModLoaderMod.install_script_extension(BALMOD_DIR_E + "ui/menus/pages/main_menu.gd")
 	
-	#y TODO? Weighs weapon-set-favoring bonus based on how many of the weapons providing those sets you have
-	# Adjusts shop weapon pick odds based on number of weapon types held
-	# Turns exact-weapon picks into weapon-set picks if it can't find an exact-pick
+	#y TODO and/or Disabled- Weighs weapon-set-favoring bonus based on how many of the weapons providing those sets you have
+	#x-TODO-Re-implement: Turns exact-weapon picks into weapon-set picks if it can't find an exact-pick
 	# Changes stat tooltip text to be more accurate (+extra decimal place(s) for Armor)
-	#xx Increases reroll prices (Implemented into vanilla in 1.1.7)
 	# Remove King's smiley indicator for Tier-4 weapons you already have
 	# New restricted item categories (Stand-still for Hiker, Attack Speed + Range for Bull), remove Chameleon from Dodge category
 	ModLoaderMod.install_script_extension(BALMOD_DIR_E + "singletons/item_service.gd")
 	
-	# Gives One-armed a 4-set Bonus for their weapon
 	# Slightly reduce the strength of armor
 	# Gives Gun Mage an extra Sausage
 	# Candy Bag doesn't go to useless stats
@@ -45,9 +42,6 @@ func _init(modLoader = ModLoader):
 	ModLoaderMod.install_script_extension(BALMOD_DIR_E + "ui/menus/shop/reroll_button.gd")
 	ModLoaderMod.install_script_extension(BALMOD_DIR_E + "ui/menus/ingame/upgrades_ui_player_container.gd")
 	
-	# Names Structures in the shop (Jank special cases for Clockwork Wasp and Improved Tools) -- Should be in vanilla now
-##	ModLoaderMod.install_script_extension(BALMOD_DIR_E + "ui/menus/shop/item_description.gd")
-	
 	# Add new Druid poisoned-fruit-only effect
 	# Tardigrade no longer used for hits that bypass invincibility i.e. self-damage
 	# Louder SFX for Brick breaking
@@ -55,7 +49,7 @@ func _init(modLoader = ModLoader):
 	
 	# Extra HP for Waves 17-19 Elites
 	# Elite Damage tweaks for Waves 2-13
-	ModLoaderMod.install_script_extension(BALMOD_DIR_E + "entities/units/enemies/boss/boss.gd")
+	ModLoaderMod.install_script_extension(BALMOD_DIR_E + "entities/units/enemies/bosses/boss.gd")
 	
 	# Ugly Tooth ignores Gobbler
 	ModLoaderMod.install_script_extension(BALMOD_DIR_E + "entities/units/enemies/enemy.gd")
@@ -163,76 +157,77 @@ func _ready()->void:
 		"elite_insect":"res://mods-unpacked/DarkTwinge-BalanceMod/elites/mantis.tscn",
 		"elite_demon":"res://mods-unpacked/DarkTwinge-BalanceMod/elites/gargoyle.tscn"
 	}
-	for elite in ItemService.elites:
+	###NEWTODO Verify Zone "0" is correctly Crash Zone
+	for elite in ZoneService.get_elites_from_zone(0):
 		if elite.my_id in elite_scenes.keys():
 			elite.scene = load(elite_scenes[elite.my_id])
 
 	# Rhino Elite
-	temp = load("res://entities/units/enemies/rhino/rhino_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/elites/rhino/rhino_stats.tres")
 	temp.speed = 275 	# 250
 	
 	# CZ Bosses
-	temp = load("res://entities/units/enemies/predator/predator_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/bosses/predator/predator_stats.tres")
 	temp.health_increase_each_wave = 875.0	# 750.0
-	temp = load("res://entities/units/enemies/invoker/invoker_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/bosses/invoker/invoker_stats.tres")
 	temp.health_increase_each_wave = 875.0	# 750.0
 	
 	# Fly
-	temp = load("res://entities/units/enemies/fly/fly_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/fly/fly_stats.tres")
 	temp.health = 1												# 15
 	temp.health_increase_each_wave = 9.0	# 4.0
 	
 	# Tentacle
-	temp = load("res://entities/units/enemies/tentacle/tentacle_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/tentacle/tentacle_stats.tres")
 	temp.item_drop_chance = 0.03					# 0.02
 	
 	# Small Charger
-	temp = load("res://entities/units/enemies/charger/charger_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/charger/charger_stats.tres")
 	temp.knockback_resistance = 0.75			# 0.8
 
 	# Small Viking
-	temp = load("res://entities/units/enemies/horned_charger/horned_charger_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/horned_charger/horned_charger_stats.tres")
 	temp.knockback_resistance = 0.75			# 0.8
 		
 	# Tall Bruiser
-	temp = load("res://entities/units/enemies/bruiser/bruiser_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/bruiser/bruiser_stats.tres")
 	temp.knockback_resistance = 0.87			# 0.9
 
 	# Tall Armored Bruiser
-	temp = load("res://entities/units/enemies/horned_bruiser/horned_bruiser_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/horned_bruiser/horned_bruiser_stats.tres")
 	temp.knockback_resistance = 0.87			# 0.9
 
 	# Hatched Slasher
-	temp = load("res://entities/units/enemies/slasher/slasher_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/slasher/slasher_stats.tres")
 	temp.knockback_resistance = 0.87			# 0.9
 	
 	# Mad Slasher (NM)
-	temp = load("res://entities/units/enemies/mad_slasher/mad_slasher_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/mad_slasher/mad_slasher_stats.tres")
 	temp.knockback_resistance = 0.87			# 0.9	
 	
 	# Lamprey Fish
-	temp = load("res://entities/units/enemies/lamprey/lamprey_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/lamprey/lamprey_stats.tres")
 	temp.knockback_resistance = 0.93			# 0.95
 	
 	# Dread Magician (Nightmare)
-	temp = load("res://entities/units/enemies/dire_junkie/dire_junkie_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/dire_junkie/dire_junkie_stats.tres")
 	temp.health = 2												# 15 (Reg Magician is 5)
-	temp.health_increase_each_wave = 5.0	# 8.0 (Reg. Magician is 5.0)
+	temp.health_increase_each_wave = 4.0	# 8.0 (Reg. Magician is 4.0)
 	
 	# Corrupted Buffer (Nightmare)
-	temp = load("res://entities/units/enemies/corrupted_buffer/corrupted_buffer_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/corrupted_buffer/corrupted_buffer_stats.tres")
 	temp.damage_increase_each_wave = 0.7	# 1.0
 	
 	# Horned Spitter (NM)
-	temp = load("res://entities/units/enemies/horned_spitter/horned_spitter_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/horned_spitter/horned_spitter_stats.tres")
 	temp.speed = 190											# 200
 	
 	# Looter
-	temp = load("res://entities/units/enemies/looter/looter_stats.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/looter/looter_stats.tres")
 	temp.knockback_resistance = 0.3				# 0.0
 	
 	# Gobbler
-	temp = load("res://entities/units/enemies/evil_mob/evil_mob.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/evil_mob/evil_mob.tres")
 	temp.health = 1												# 5
 	temp.speed = 360											# 350
 	temp.speed_randomization = 40					# 50
@@ -244,95 +239,95 @@ func _ready()->void:
 			for group in wave.groups_data:
 				for unit in group.wave_units_data:
 					#print(unit.unit_scene.get_path())
-					if unit.unit_scene.get_path() == "res://entities/units/enemies/evil_mob/evil_mob.tscn":
+					if unit.unit_scene.get_path() == "res://entities/units/enemies/crash_zone/basic/evil_mob/evil_mob.tscn":
 						unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/evil_mob.tscn")
-					if unit.unit_scene.get_path() == "res://entities/units/enemies/horned_spitter/horned_spitter.tscn":
+					if unit.unit_scene.get_path() == "res://entities/units/enemies/crash_zone/basic/horned_spitter/horned_spitter.tscn":
 						unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/horned_spitter.tscn")
 ##TODO
 #		for unit in zone.endless_enemy_scenes:
-#			if unit.unit_scene.get_path() == "res://entities/units/enemies/evil_mob/evil_mob.tscn":
+#			if unit.unit_scene.get_path() == "res://entities/units/enemies/crash_zone/basic/evil_mob/evil_mob.tscn":
 #				unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/evil_mob.tscn")
 	
 	
 	# Magician
-	temp = load("res://entities/units/enemies/junkie/junkie_item.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/junkie/junkie_item.tres")
 	temp.name = "BM_JUNKIE_NAME"
 	# Dread Magician
-	temp = load("res://entities/units/enemies/dire_junkie/dire_junkie_item.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/dire_junkie/dire_junkie_item.tres")
 	temp.name = "BM_DIRE_JUNKIE_NAME"
 	# Wizard Hat
-	temp = load("res://entities/units/enemies/spawner/spawner_item.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/spawner/spawner_item.tres")
 	temp.name = "BM_SPAWNER_NAME"
 	temp.behaviour_description = "BM_SPAWNER_BEHAVIOUR_DESCRIPTION"
 	# Puffy Wizard Hat
-	temp = load("res://entities/units/enemies/bloated_spawner/bloated_spawner_item.tres")
+	temp = load("res://entities/units/enemies/crash_zone/basic/bloated_spawner/bloated_spawner_item.tres")
 	temp.name = "BM_BLOATED_SPAWNER_NAME"
 	temp.behaviour_description = "BM_BLOATED_SPAWNER_BEHAVIOUR_DESCRIPTION"
 	
 	### WAVE SPAWNS - CRASH ZONE ###
-	# Gobbler minimum wave = 3 --- Doesn't work
-#	temp = load("res://zones/zone_1/000_all/group_3.tres")
-#	temp.min_wave = 3						# 0
+	# xxGobbler minimum wave = 3 --- Doesn't work
+	#temp = load("res://zones/zone_1_crash/000_all/group_3.tres")
+	#temp.min_wave = 3						# 0
 	
 	# Wave 4 (Nightmare)
-	temp = load("res://zones/zone_1/004/d1_group_1.tres")
+	temp = load("res://zones/zone_1_crash/004/d1_group_1.tres")
 	temp.max_difficulty = 9999	# 5
-	temp = load("res://zones/zone_1/004/d6_group_horned_fly.tres")
+	temp = load("res://zones/zone_1_crash/004/d6_group_horned_fly.tres")
 	temp.spawn_timing = 20			# 15
 	
 	# Wave 6 (NM)
-	temp = load("res://zones/zone_1/006/d6_unit_1.tres")
-	temp.max_number = 2					# 3
+#	temp = load("res://zones/zone_1_crash/006/d6_unit_1.tres")
+#	temp.max_number = 2					# 3
 	
 	# Wave 12
-	temp = load("res://zones/zone_1/012/d1_group_1.tres") # Healers
-	temp_2 = load("res://zones/zone_1/012/unit_2.tres")
+	temp = load("res://zones/zone_1_crash/012/d1_group_1.tres") # Healers
+	temp_2 = load("res://zones/zone_1_crash/012/unit_2.tres")
 	temp.wave_units_data.push_back(temp_2)  # Add a Mummy to the Healer group (+6 total)
 	
 	# Wave 14
-	temp = load("res://zones/zone_1/014/unit_5.tres")  # Magicians
+	temp = load("res://zones/zone_1_crash/014/unit_5.tres")  # Magicians
 	temp.max_number = 1     # 1-2 -> 1
-	temp = load("res://zones/zone_1/014/group_2.tres") # Helmets
+	temp = load("res://zones/zone_1_crash/014/group_2.tres") # Helmets
 	temp.repeating_interval = 6  # 5 (Total groups 18 -> 17)
-	temp = load("res://zones/zone_1/014/unit_2.tres")  # Helmets
+	temp = load("res://zones/zone_1_crash/014/unit_2.tres")  # Helmets
 	temp.min_number = 5     # 6 
 	temp.max_number = 5     # 6
 	# Adds one extra early group of edge Basics (120 total Basics -> 130)
-	temp = load("res://zones/zone_1/014/group_3.tres") # Basics
+	temp = load("res://zones/zone_1_crash/014/group_3.tres") # Basics
 	temp.spawn_timing = 6   # 15
 	temp.repeating_interval = 7 # 5
-	temp = load("res://zones/zone_1/014/unit_3.tres")
+	temp = load("res://zones/zone_1_crash/014/unit_3.tres")
 	temp.max_number = 7     # 6.0 -> 6.5
 	
 	# Wave 15
-	temp = load("res://zones/zone_1/015/unit_2.tres")  # Helmets
+	temp = load("res://zones/zone_1_crash/015/unit_2.tres")  # Helmets
 	temp.min_number = 5     # 6 
 	temp.max_number = 5     # 6
 	
 	# Wave 16
 	# Add 2 Fly alongside the Helmets + Buffers
-	temp = load("res://zones/zone_1/016/group_1.tres") # Helmets + Buffers
+	temp = load("res://zones/zone_1_crash/016/group_1.tres") # Helmets + Buffers
 	temp.area = 725 # 500
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/waves/wave16_fly.tres")
 	temp.wave_units_data.push_back(temp_2)
 	# Adds 2 more groups of Bruisers starting earlier in the wave
-	temp = load("res://zones/zone_1/016/group_4.tres") # 1 Bruiser + 1 Armored Bruiser
+	temp = load("res://zones/zone_1_crash/016/group_4.tres") # 1 Bruiser + 1 Armored Bruiser
 	temp.reduce_repeating_interval = 1
 	temp.repeating_interval = 5     # 3
 	temp.min_repeating_interval = 3 # (1)
 	temp.spawn_timing = 22				  # 32
 	# Wave 16 (Nightmare)
-	temp = load("res://zones/zone_1/016/d6_group_1.tres")
+	temp = load("res://zones/zone_1_crash/016/d6_group_1.tres")
 	temp.min_repeating_interval = 2	# 1 (Horned Flys)
 	
 	# Wave 18 (Nightmare)
 	# Corrupted Buffers
-	temp = load("res://zones/zone_1/018/d6_unit_2.tres")
+	temp = load("res://zones/zone_1_crash/018/d6_unit_2.tres")
 	temp.min_number = 2							# 3
 	temp.max_number = 2							# 4
 	
 	# Wave 20
-	temp = load("res://zones/zone_1/020/wave_20.tres")
+	temp = load("res://zones/zone_1_crash/020/wave_20.tres")
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/waves/wave20_basic.tres")
 	temp.groups_data.push_back(temp_2)
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/waves/wave20_fin.tres")
@@ -340,26 +335,26 @@ func _ready()->void:
 	# Wave 20 (Nightmare)
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/waves/CZ-wave20_nm_egg.tres")
 	temp.groups_data.push_back(temp_2)
-	temp = load("res://zones/zone_1/020/d6_group_1.tres")
+	temp = load("res://zones/zone_1_crash/020/d6_group_1.tres")
 	temp.repeating_interval = 13		# 15
 
 	# Wave 14 & 15 Horde (Crash Zone)
 ##	# Basics 26x4 & Chasers 26x4 -> 0 & 0 for Wave 14/15
-##	temp = load("res://zones/zone_1/000_hordes/group_3b.tres")
+##	temp = load("res://zones/zone_1_crash/000_hordes/group_3b.tres")
 ##	temp.max_wave = 13    # Groups of 4 Chasers + 4 Basics in 2nd half removed for 14+15 to make more room for others
-	temp = load("res://zones/zone_1/000_hordes/group_4.tres")
+	temp = load("res://zones/zone_1_crash/000_hordes/group_4.tres")
 	# Helmets 33x8.5 -> 31x6.5
 	temp.repeating_interval = 3 
 	temp.spawn_edge_of_map = true
-	temp = load("res://zones/zone_1/000_hordes/unit_3.tres") # Helmet
+	temp = load("res://zones/zone_1_crash/000_hordes/unit_3.tres") # Helmet
 	temp.min_number = 6   # 8
 	temp.max_number = 7   # 9
-	temp = load("res://zones/zone_1/000_hordes/group_5.tres")
+	temp = load("res://zones/zone_1_crash/000_hordes/group_5.tres")
 	temp.min_wave = 13		# 15
 	# Basic 28x4 -> 0
-	temp_2 = load("res://zones/zone_1/000_hordes/unit_1.tres") # Basic
+	temp_2 = load("res://zones/zone_1_crash/000_hordes/unit_1.tres") # Basic
 	temp.wave_units_data.erase(temp_2) 
-##	temp_2 = load("res://zones/zone_1/000_hordes/unit_2.tres") # Chaser
+##	temp_2 = load("res://zones/zone_1_crash/000_hordes/unit_2.tres") # Chaser
 ##	temp.wave_units_data.erase(temp_2)
 ##	# (Leaving only 28x6.5 Fins)
 	
@@ -370,639 +365,636 @@ func _ready()->void:
 
 
 	## TIER-1 ITEMS ##
-	temp = load("res://items/all/alien_tongue/alien_tongue_data.tres")
+	temp = load("res://items/all/00_base_game/alien_tongue/alien_tongue_data.tres")
 	temp.value = 22		# 25
-	temp = load("res://items/all/alien_tongue/alien_tongue_effect_2.tres")
+	temp = load("res://items/all/00_base_game/alien_tongue/alien_tongue_effect_2.tres")
 	temp.value = 2		# 1 (Knockback)	
 	
-	temp = load("res://items/all/baby_elephant/baby_elephant_data.tres")
+	temp = load("res://items/all/00_base_game/baby_elephant/baby_elephant_data.tres")
 	temp.value = 18		# 22
 	
-	temp = load("res://items/all/baby_gecko/baby_gecko_effect_0.tres")
+	temp = load("res://items/all/00_base_game/baby_gecko/baby_gecko_effect_0.tres")
 	temp.value = 12   # 10 (Range)
 
-	temp = load("res://items/all/bag/bag_data.tres")
+	temp = load("res://items/all/00_base_game/bag/bag_data.tres")
 	temp.value = 19   # 15
 	temp.tags.push_back("exploration_cryptid")
-	temp = load("res://items/all/bag/bag_effect_1.tres")
+	temp = load("res://items/all/00_base_game/bag/bag_effect_1.tres")
 	temp.text_key = "new_effect_item_box_gold"
 	
-	temp = load("res://items/all/beanie/beanie_effect_2.tres")
+	temp = load("res://items/all/00_base_game/beanie/beanie_effect_2.tres")
 	temp.value = -7  # -6 (Range)
 	
-	temp = load("res://items/all/book/book_data.tres")
+	temp = load("res://items/all/00_base_game/book/book_data.tres")
 	temp.value = 16  # 15
 
-	temp = load("res://items/all/boxing_glove/boxing_glove_effect_1.tres")
+	temp = load("res://items/all/00_base_game/boxing_glove/boxing_glove_effect_1.tres")
 	temp.value = 4  # 3 (Knockback)
 
-	temp = load("res://items/all/broken_mouth/broken_mouth_data.tres")
+	temp = load("res://items/all/00_base_game/broken_mouth/broken_mouth_data.tres")
 	temp.value = 26   # 25
 
-	temp = load("res://items/all/cake/cake_data.tres")
+	temp = load("res://items/all/00_base_game/cake/cake_data.tres")
 	temp.value = 16   # 15
 
-	temp = load("res://items/all/coupon/coupon_data.tres")
+	temp = load("res://items/all/00_base_game/coupon/coupon_data.tres")
 	temp.value = 20   # 15
 	
-	temp = load("res://items/all/cute_monkey/cute_monkey_data.tres")
+	temp = load("res://items/all/00_base_game/cute_monkey/cute_monkey_data.tres")
 	temp.value = 31  # 25
 	
-	temp = load("res://items/all/duct_tape/duct_tape_data.tres")
+	temp = load("res://items/all/00_base_game/duct_tape/duct_tape_data.tres")
 	temp.value = 18  # 20 
 	
-	temp = load("res://items/all/fertilizer/fertilizer_data.tres")
+	temp = load("res://items/all/00_base_game/fertilizer/fertilizer_data.tres")
 	temp.value = 17  # 15
-	temp = load("res://items/all/fertilizer/fertilizer_effect_1.tres")
+	temp = load("res://items/all/00_base_game/fertilizer/fertilizer_effect_1.tres")
 	temp.value = 7   # 8 (Harvesting)
 	
-	temp = load("res://items/all/fresh_meat/fresh_meat_data.tres")
+	temp = load("res://items/all/02_new_dawn/fresh_meat/fresh_meat_data.tres")
 	temp.can_be_looted = false
 	
-	temp = load("res://items/all/gentle_alien/gentle_alien_data.tres")
-	temp.value = 32	 #30
-	
-	temp = load("res://items/all/glasses/glasses_data.tres")
+	temp = load("res://items/all/00_base_game/glasses/glasses_data.tres")
 	temp.value = 21		# 20
-	temp = load("res://items/all/glasses/glasses_effect_1.tres")
+	temp = load("res://items/all/00_base_game/glasses/glasses_effect_1.tres")
 	temp.value = 25		# 20 (Range)
 	
-	temp = load("res://items/all/gummy_berserker/gummy_berserker_data.tres")
+	temp = load("res://items/all/00_base_game/gummy_berserker/gummy_berserker_data.tres")
 	temp.value = 24		# 25
-	temp = load("res://items/all/gummy_berserker/gummy_berserker_effect_2.tres")
+	temp = load("res://items/all/00_base_game/gummy_berserker/gummy_berserker_effect_2.tres")
 	temp.value = 30		# 25 (Range)
 	
-	temp = load("res://items/all/head_injury/head_injury_effect_1.tres")
+	temp = load("res://items/all/00_base_game/head_injury/head_injury_effect_1.tres")
 	temp.value = 7   # 6 (Damage%)
-	temp = load("res://items/all/head_injury/head_injury_effect_2.tres")
+	temp = load("res://items/all/00_base_game/head_injury/head_injury_effect_2.tres")
 	temp.key = "stat_speed"
 	temp.value = -2  # -8 Range -> -2 Speed
 	
-	temp = load("res://items/all/hedgehog/hedgehog_data.tres")
+	temp = load("res://items/all/00_base_game/hedgehog/hedgehog_data.tres")
 	temp.value = 23  # 30
 
-	temp = load("res://items/all/helmet/helmet_data.tres")
+	temp = load("res://items/all/00_base_game/helmet/helmet_data.tres")
 	temp.value = 19  # 15
-	temp = load("res://items/all/helmet/helmet_effect_2.tres")
+	temp = load("res://items/all/00_base_game/helmet/helmet_effect_2.tres")
 	temp.key = "stat_range"
 	temp.value = -10 # -2 Speed -> -10 Range
 	
-	temp = load("res://items/all/landmines/landmines_data.tres")
+	temp = load("res://items/all/00_base_game/landmines/landmines_data.tres")
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/landmine_size_text.tres")
 	temp.effects.push_back(temp_2) # Add explosion size text
-	temp = load("res://items/all/landmines/landmines_effect_1.tres")
+	temp = load("res://items/all/00_base_game/landmines/landmines_effect_1.tres")
 	temp.spawn_cooldown = 10 # 12
 	## THIS TOOLTIP IS HARDCODED
-	temp = load("res://items/all/landmines/landmine_exploding_effect.tres")
+	temp = load("res://items/all/00_base_game/landmines/landmine_exploding_effect.tres")
 	temp.scale = 1.9	# 1.75
-	temp = load("res://items/all/landmines/landmine_stats.tres")
+	temp = load("res://items/all/00_base_game/landmines/landmine_stats.tres")
 	temp.damage = 12	# 10
 	
-	temp = load("res://items/all/lemonade/lemonade_data.tres")
+	temp = load("res://items/all/00_base_game/lemonade/lemonade_data.tres")
 	temp.value = 16		# 15
 	
-	temp = load("res://items/all/lens/lens_effect_2.tres")
+	temp = load("res://items/all/00_base_game/lens/lens_effect_2.tres")
 	temp.value = -10  # -5 (Range)
 	
-	temp = load("res://items/all/lost_duck/lost_duck_effect_1.tres")
+	temp = load("res://items/all/00_base_game/lost_duck/lost_duck_effect_1.tres")
 	temp.value = 9		# 8 (Luck)
 	
-	temp = load("res://items/all/lumberjack_shirt/lumberjack_shirt_data.tres")
+	temp = load("res://items/all/00_base_game/lumberjack_shirt/lumberjack_shirt_data.tres")
 	temp.value = 10		# 15
 
-	temp = load("res://items/all/mutation/mutation_data.tres")
+	temp = load("res://items/all/00_base_game/mutation/mutation_data.tres")
 	temp.value = 24		# 25
-	temp = load("res://items/all/mutation/mutation_effect_3.tres")
+	temp = load("res://items/all/00_base_game/mutation/mutation_effect_3.tres")
 	temp.value = -2		# -3 (Knockback)
 
-	temp = load("res://items/all/pencil/pencil_data.tres")
+	temp = load("res://items/all/00_base_game/pencil/pencil_data.tres")
 	temp.value = 9		# 8
 	temp.tags = [ "stat_engineering", "stat_crit_chance" ]
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/book-added_crit.tres")
 	temp.effects.push_back(temp_2) # Added +2% Crit
 	
-	temp = load("res://items/all/propeller_hat/propeller_hat_data.tres")
+	temp = load("res://items/all/00_base_game/propeller_hat/propeller_hat_data.tres")
 	temp.value = 25		# 28
 	
-	temp = load("res://items/all/ratzilla/ratzilla.tres")
+	temp = load("res://items/all/03_paws_n_claws/ratzilla/ratzilla.tres")
 	temp.value = 25		# 30
 	
-	temp = load("res://items/all/scar/scar_data.tres")
+	temp = load("res://items/all/00_base_game/scar/scar_data.tres")
 	temp.value = 24		# 25
-	temp = load("res://items/all/scar/scar_effect_2.tres")
+	temp = load("res://items/all/00_base_game/scar/scar_effect_2.tres")
 	temp.value = -11	# -8 (Range)
 	
-	temp = load("res://items/all/scared_sausage/scared_sausage_data.tres")
+	temp = load("res://items/all/00_base_game/scared_sausage/scared_sausage_data.tres")
 	temp.value = 20		# 25
-	temp = load("res://items/all/scared_sausage/scared_sausage_effect_1.tres")
+	temp = load("res://items/all/00_base_game/scared_sausage/scared_sausage_effect_1.tres")
 	temp.text_key = "NEW_EFFECT_BURN_CHANCE"
 	
-	temp = load("res://items/all/sharp_bullet/sharp_bullet_data.tres")
+	temp = load("res://items/all/00_base_game/sharp_bullet/sharp_bullet_data.tres")
 	temp.value = 24		# 25
-	temp = load("res://items/all/sharp_bullet/sharp_bullet_effect_4.tres")
+	temp = load("res://items/all/00_base_game/sharp_bullet/sharp_bullet_effect_4.tres")
 	temp.value = -2		# -3
 	
-	temp = load("res://items/all/snake/snake_data.tres")
+	temp = load("res://items/all/00_base_game/snake/snake_data.tres")
 	temp.value = 23  # 25	
 	temp.max_nb = 3  # -1	
 
-	temp = load("res://items/all/terrified_onion/terrified_onion_data.tres")
+	temp = load("res://items/all/00_base_game/terrified_onion/terrified_onion_data.tres")
 	temp.value = 12  # 15
 
-	temp = load("res://items/all/tree/tree_data.tres")
+	temp = load("res://items/all/00_base_game/tree/tree_data.tres")
 	temp.tags.push_back("exploration_cryptid")
 	temp.value = 16		# 15
 	
 	temp = load("res://entities/structures/turret/turret_stats.tres")
 	temp.damage = 12	# 10
 	
-	temp = load("res://items/all/ugly_tooth/ugly_tooth_effect_1.tres")
+	temp = load("res://items/all/00_base_game/ugly_tooth/ugly_tooth_effect_1.tres")
 	temp.value = 7		# 5
-	temp = load("res://items/all/ugly_tooth/ugly_tooth_effect_2.tres")
+	temp = load("res://items/all/00_base_game/ugly_tooth/ugly_tooth_effect_2.tres")
 	temp.value = -2		# -3 (Speed)
 
-	temp = load("res://items/all/weird_food/weird_food_data.tres")
+	temp = load("res://items/all/00_base_game/weird_food/weird_food_data.tres")
 	temp.value = 24		# 20
-	temp = load("res://items/all/weird_food/weird_food_effect_3.tres")
+	temp = load("res://items/all/00_base_game/weird_food/weird_food_effect_3.tres")
 	temp.key = "stat_speed"	# Dodge
 	
-	temp = load("res://items/all/weird_ghost/weird_ghost_data.tres")
+	temp = load("res://items/all/00_base_game/weird_ghost/weird_ghost_data.tres")
 	temp.value = 11		# 12
-	temp = load("res://items/all/weird_ghost/weird_ghost_effect_2.tres")
+	temp = load("res://items/all/00_base_game/weird_ghost/weird_ghost_effect_2.tres")
 	temp.value = -90	# -100  !!! If changed, also change in dlc_1_data
 	temp.effect_sign = 3 # 1
 	temp.text_key = "BM_EFFECT_HP_START_NEXT_WAVE"
 	
 
 	## TIER-2 ITEMS ##
-	temp = load("res://items/all/acid/acid_data.tres")
+	temp = load("res://items/all/00_base_game/acid/acid_data.tres")
 	temp.value = 63   # 65
 
-	temp = load("res://items/all/alien_eyes/alien_eyes_data.tres")
+	temp = load("res://items/all/00_base_game/alien_eyes/alien_eyes_data.tres")
 	temp.value = 47		# 50
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/alien_eyes_range_malus.tres")
 	temp.effects.push_back(temp_2) # -8 Range
-	temp = load("res://items/all/alien_eyes/alien_eyes_stats.tres")
+	temp = load("res://items/all/00_base_game/alien_eyes/alien_eyes_stats.tres")
 	temp.damage = 3		# 1
 	
-	temp = load("res://items/all/bait/bait_data.tres")
+	temp = load("res://items/all/00_base_game/bait/bait_data.tres")
 	temp.value = 26		# 25
 	
-	temp = load("res://items/all/bait/bait_effect_2.tres")
+	temp = load("res://items/all/00_base_game/bait/bait_effect_2.tres")
 	temp.effect_sign = 2	# 3
 	
-	temp = load("res://items/all/banner/banner_effect_1.tres")
+	temp = load("res://items/all/00_base_game/banner/banner_effect_1.tres")
 	temp.value = 25   # 20 (Range)
 	
-	temp = load("res://items/all/blindfold/blindfold_data.tres")
+	temp = load("res://items/all/00_base_game/blindfold/blindfold_data.tres")
 	temp.value = 42		# 45
-	temp = load("res://items/all/blindfold/blindfold_effect_3.tres")
+	temp = load("res://items/all/00_base_game/blindfold/blindfold_effect_3.tres")
 	temp.value = -18  # -15 (Range)
 
-	temp = load("res://items/all/black_belt/black_belt_effect_1.tres")
+	temp = load("res://items/all/00_base_game/black_belt/black_belt_effect_1.tres")
 	temp.value = 30   # 25 (XP Gain)
 	
-	temp = load("res://items/all/blood_leech/blood_leech_data.tres")
+	temp = load("res://items/all/00_base_game/blood_leech/blood_leech_data.tres")
 	temp.value = 38   # 45
 
 	temp = load("res://entities/units/pet/bonk_dog/bonk_dog_weapon_stats.tres")
 	temp.scaling_stats = [ [ "stat_melee_damage", 0.5 ] ]	# 0.6
 	temp.cooldown = 30		# 28
 
-	temp = load("res://items/all/bot_o_mine/bot_o_mine.tres")
+	temp = load("res://items/all/03_paws_n_claws/bot_o_mine/bot_o_mine.tres")
 	temp.value = 57				# 55
 	temp.tier = 2					# 1
 	temp = load("res://entities/units/pet/bot_o_mine/bot_o_mine_weapon_stats.tres")
 	temp.cooldown = 35		# 32
 	temp.scaling_stats = [ [ "stat_engineering", 0.75 ] ]	# 1.0
 
-	temp = load("res://items/all/campfire/campfire_data.tres")
+	temp = load("res://items/all/00_base_game/campfire/campfire_data.tres")
 	temp.value = 39   # 40
-	temp = load("res://items/all/campfire/campfire_effect_4.tres")
+	temp = load("res://items/all/00_base_game/campfire/campfire_effect_4.tres")
 	temp.value = 20		# 50 (Fog reduction)
 
 	temp = load("res://entities/units/pet/catling_gun/catling_gun_weapon_stats.tres")
 	temp.scaling_stats = [ [ "stat_ranged_damage", 0.5 ] ]	# 0.6
 	temp.cooldown = 60		# 55
 
-	temp = load("res://items/all/celery_tea/celery_tea_data.tres")
+	temp = load("res://items/all/00_base_game/celery_tea/celery_tea_data.tres")
 	temp.value = 32   # 35
-	temp = load("res://items/all/celery_tea/effects/celery_tea_effect_1.tres")
+	temp = load("res://items/all/00_base_game/celery_tea/effects/celery_tea_effect_1.tres")
 	temp.value = 60		# 100 (Extra Enemy HP)
 
-	temp = load("res://items/all/clockwork_wasp/clockwork_wasp_data.tres")
+	temp = load("res://items/all/00_base_game/clockwork_wasp/clockwork_wasp_data.tres")
 	temp.value = 46   # 45
 	
-	temp = load("res://items/all/cog/cog_effect_2.tres")
+	temp = load("res://items/all/00_base_game/cog/cog_effect_2.tres")
 	temp.value = -1		# -4 (Damage%)
 	
-	temp = load("res://items/all/cyclops_worm/cyclops_worm_effect_2.tres")
+	temp = load("res://items/all/00_base_game/cyclops_worm/cyclops_worm_effect_2.tres")
 	temp.value = -16  # -12 (Range)
 	
-	temp = load("res://items/all/dangerous_bunny/dangerous_bunny_data.tres")
+	temp = load("res://items/all/00_base_game/dangerous_bunny/dangerous_bunny_data.tres")
 	temp.value = 34   # 30
 
-	temp = load("res://items/all/doc_moth/doc_moth.tres")
+	temp = load("res://items/all/03_paws_n_claws/doc_moth/doc_moth.tres")
 	temp.tier = 2					# 1
 	
-	temp = load("res://items/all/energy_bracelet/energy_bracelet_effect_1.tres")
+	temp = load("res://items/all/00_base_game/energy_bracelet/energy_bracelet_effect_1.tres")
 	temp.value = 5    # 4 (Crit Chance)
 	
 	# Garden
-	temp = load("res://items/all/garden/garden_effect_1.tres")
+	temp = load("res://items/all/00_base_game/garden/garden_effect_1.tres")
 	temp.text_key = "new_effect_garden"
 	
-	temp = load("res://items/all/ice_cube/ice_cube_data.tres")
+	temp = load("res://items/all/00_base_game/ice_cube/ice_cube_data.tres")
 	temp.value = 46		# 50
 	
-	temp = load("res://items/all/fruit_basket/fruit_basket_data.tres")
+	temp = load("res://items/all/02_new_dawn/fruit_basket/fruit_basket_data.tres")
 	temp.value = 58		# 45
 	temp.max_nb = 3		# 4
-	temp = load("res://items/all/fruit_basket/fruit_basket_effect_1.tres")
+	temp = load("res://items/all/02_new_dawn/fruit_basket/fruit_basket_effect_1.tres")
 	temp.value = 2		# 1 (% chance to drop fruit)
 	temp.text_key = "new_effect_enemy_fruit_drops"
-	temp = load("res://items/all/fruit_basket/fruit_basket_effect_2.tres")
+	temp = load("res://items/all/02_new_dawn/fruit_basket/fruit_basket_effect_2.tres")
 	temp.value = -6
 	temp.key = "stat_percent_damage"	# -3 HP Regen -> -6 Damage%
 	
 	
-	temp = load("res://items/all/gambling_token/gambling_token_effect_1.tres")
+	temp = load("res://items/all/00_base_game/gambling_token/gambling_token_effect_1.tres")
 	temp.value = 9		# 8 (Dodge)
 	
 	# Incendiary Turret
-	temp = load("res://items/all/turret_flame/turret_flame_data.tres")
+	temp = load("res://items/all/00_base_game/turret_flame/turret_flame_data.tres")
 	temp.value = 38		# 40
-	temp = load("res://items/all/turret_flame/turret_flame_burning_data.tres")
+	temp = load("res://items/all/00_base_game/turret_flame/turret_flame_burning_data.tres")
 	temp.scaling_stats = [ [ "stat_engineering", 0.35 ] ]		# 0.33
 	
-	temp = load("res://items/all/leather_vest/leather_vest_data.tres")
+	temp = load("res://items/all/00_base_game/leather_vest/leather_vest_data.tres")
 	temp.value = 49		# 45
 
-	temp = load("res://items/all/little_frog/little_frog_data.tres")
+	temp = load("res://items/all/00_base_game/little_frog/little_frog_data.tres")
 	temp.value = 35		# 45
-	temp = load("res://items/all/little_frog/little_frog_effect_1.tres")
+	temp = load("res://items/all/00_base_game/little_frog/little_frog_effect_1.tres")
 	temp.value = 30		# 20 (Pickup Range)
 	
-	temp = load("res://items/all/little_muscley_dude/little_muscley_dude_effect_3.tres")
+	temp = load("res://items/all/00_base_game/little_muscley_dude/little_muscley_dude_effect_3.tres")
 	temp.value = -18  # -15 (Range)
 
-	temp = load("res://items/all/lure/lure_data.tres")
+	temp = load("res://items/all/00_base_game/lure/lure_data.tres")
 	temp.value = 41  # 34
 			
-	temp = load("res://items/all/medal/medal_data.tres")
+	temp = load("res://items/all/00_base_game/medal/medal_data.tres")
 	temp.value = 62  # 55
-	temp = load("res://items/all/medal/medal_effect_5.tres")
+	temp = load("res://items/all/00_base_game/medal/medal_effect_5.tres")
 	temp.value = -3  # -4 (Crit%)
 	
-	temp = load("res://items/all/metal_detector/metal_detector_effect_4.tres")
+	temp = load("res://items/all/00_base_game/metal_detector/metal_detector_effect_4.tres")
 	temp.value = -4  # -5 (Damage%)
 	
-	temp = load("res://items/all/metal_plate/metal_plate_data.tres")
+	temp = load("res://items/all/00_base_game/metal_plate/metal_plate_data.tres")
 	temp.value = 45  # 40
 	
-	temp = load("res://items/all/missile/missile_effect_1.tres")
+	temp = load("res://items/all/00_base_game/missile/missile_effect_1.tres")
 	temp.value = 11  # 10 (Damage%)
 	
-	temp = load("res://items/all/piggy_bank/piggy_bank_data.tres")
+	temp = load("res://items/all/00_base_game/piggy_bank/piggy_bank_data.tres")
 	temp.value = 38		# 40
 	
-	temp = load("res://items/all/pocket_factory/pocket_factory_data.tres")
+	temp = load("res://items/all/00_base_game/pocket_factory/pocket_factory_data.tres")
 	temp.value = 70		# 75
-	temp_2 = load("res://items/all/tree/tree_effect_1.tres")
+	temp_2 = load("res://items/all/00_base_game/tree/tree_effect_1.tres")
 	temp.effects.insert(1,temp_2)
 	
-	temp = load("res://items/all/pumpkin/pumpkin_data.tres")
+	temp = load("res://items/all/00_base_game/pumpkin/pumpkin_data.tres")
 	temp.value = 35		# 40
 	temp.max_nb = 8		# -1
-	temp_2 = load("res://items/all/pumpkin/pumpkin_effect_2.tres")
+	temp_2 = load("res://items/all/00_base_game/pumpkin/pumpkin_effect_2.tres")
 	temp.effects.erase(temp_2)     # Remove -2% Damage penalty
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/pumpkin_bounce.tres")
 	temp.effects.push_back(temp_2) # Add +15% Bounce Damage
 
-	temp = load("res://items/all/recycling_machine/recycling_machine_data.tres")
+	temp = load("res://items/all/00_base_game/recycling_machine/recycling_machine_data.tres")
 	temp.value = 32		# 35
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/recycling_machine_malus.tres")
 	temp.effects.push_back(temp_2) # -1 HP Regen
-	temp = load("res://items/all/recycling_machine/recycling_machine_effect_1.tres")
+	temp = load("res://items/all/00_base_game/recycling_machine/recycling_machine_effect_1.tres")
 	temp.text_key = "new_effect_recycling_gains"
 	
-	temp = load("res://items/all/reinforced_steel/effects/reinforced_steel_effect_1.tres")
+	temp = load("res://items/all/00_base_game/reinforced_steel/effects/reinforced_steel_effect_1.tres")
 	temp.value = 4	 # 3 (Engineering)
 	
-	temp = load("res://items/all/riposte/riposte_data.tres")
+	temp = load("res://items/all/00_base_game/riposte/riposte_data.tres")
 	temp.value = 34  # 40
 	
-	temp = load("res://items/all/ritual/ritual_data.tres")
+	temp = load("res://items/all/00_base_game/ritual/ritual_data.tres")
 	temp.value = 57  # 60
 
-	temp = load("res://items/all/scope/scope_effect_2.tres")
+	temp = load("res://items/all/00_base_game/scope/scope_effect_2.tres")
 	temp.value = 40  # 25 (Range)
 
-	temp = load("res://items/all/shady_potion/shady_potion_effect_1.tres")
+	temp = load("res://items/all/00_base_game/shady_potion/shady_potion_effect_1.tres")
 	temp.value = 19  # 20 (Luck)
 
-	temp = load("res://items/all/small_magazine/small_magazine_data.tres")
+	temp = load("res://items/all/00_base_game/small_magazine/small_magazine_data.tres")
 	temp.value = 64		# 60
-	temp = load("res://items/all/small_magazine/small_magazine_effect_3.tres")
+	temp = load("res://items/all/00_base_game/small_magazine/small_magazine_effect_3.tres")
 	temp.value = -5		# -6
 	
-	temp = load("res://items/all/snail/snail_effect_1.tres")
+	temp = load("res://items/all/00_base_game/snail/snail_effect_1.tres")
 	temp.value = -10  # -8 (Enemy Speed)
-	temp = load("res://items/all/snail/snail_effect_2.tres")
+	temp = load("res://items/all/00_base_game/snail/snail_effect_2.tres")
 	temp.key = "stat_attack_speed"
 	temp.value = -4		# -3 Speed -> -4 AtkSpd
 	
-	temp = load("res://items/all/snowball/snowball_data.tres")
+	temp = load("res://items/all/00_base_game/snowball/snowball_data.tres")
 	temp.value = 43		# 50
 	
-	temp = load("res://items/all/spicy_sauce/spicy_sauce_data.tres")
+	temp = load("res://items/all/00_base_game/spicy_sauce/spicy_sauce_data.tres")
 	temp.tags = [ "stat_max_hp", "consumable", "explosive" ]	# (Luck -> Consumables)
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/rip_sauce_clarify_effect.tres")
 	temp.effects.append(temp_2)	
-	temp = load("res://items/all/spicy_sauce/spicy_sauce_effect_1.tres")
+	temp = load("res://items/all/00_base_game/spicy_sauce/spicy_sauce_effect_1.tres")
 	temp.scale = 1.4   # 1.25 (Explosion Size)
 	temp.text_key = "new_effect_explode_on_consumable"
-	temp = load("res://items/all/spicy_sauce/spicy_sauce_stats.tres")
+	temp = load("res://items/all/00_base_game/spicy_sauce/spicy_sauce_stats.tres")
 	temp.crit_chance = 0.01  # 0 (Crit Chance)
 
-	temp = load("res://items/all/tentacle/tentacle_data.tres")
+	temp = load("res://items/all/00_base_game/tentacle/tentacle_data.tres")
 	temp.value = 39  # 35
 	
-	temp = load("res://items/all/wheelbarrow/wheelbarrow_data.tres")
+	temp = load("res://items/all/00_base_game/wheelbarrow/wheelbarrow_data.tres")
 	temp.value = 38  # 40	
 	
-	temp = load("res://items/all/whetstone/whetstone_data.tres")
+	temp = load("res://items/all/00_base_game/whetstone/whetstone_data.tres")
 	temp.value = 42  # 40
 	
-	temp = load("res://items/all/white_flag/white_flag_data.tres")
+	temp = load("res://items/all/00_base_game/white_flag/white_flag_data.tres")
 	temp.value = 30  # 40
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/white_flag_reduced_cap.tres")
 	temp.effects.append(temp_2)		
-	temp = load("res://items/all/white_flag/white_flag_effect_1.tres")
+	temp = load("res://items/all/00_base_game/white_flag/white_flag_effect_1.tres")
 	temp.value = 6   # 5 (Harvesting)
 
 
 	## TIER-3 ITEMS ##
-	temp = load("res://items/all/adrenaline/adrenaline_effect_1.tres")
+	temp = load("res://items/all/00_base_game/adrenaline/adrenaline_effect_1.tres")
 	temp.value = 7		# 5
 
-	temp = load("res://items/all/alien_magic/alien_magic_data.tres")
+	temp = load("res://items/all/00_base_game/alien_magic/alien_magic_data.tres")
 	temp.value = 83		# 85
 	
-	temp = load("res://items/all/alloy/alloy_effect_1.tres")
+	temp = load("res://items/all/00_base_game/alloy/alloy_effect_1.tres")
 	temp.value = 5		# 3 (Melee Damage)
-	temp = load("res://items/all/alloy/alloy_effect_5.tres")
+	temp = load("res://items/all/00_base_game/alloy/alloy_effect_5.tres")
 	temp.value = -5		# -6 (Dodge)
 	
-	temp = load("res://items/all/baby_with_a_beard/baby_with_a_beard_effect_1.tres")
+	temp = load("res://items/all/00_base_game/baby_with_a_beard/baby_with_a_beard_effect_1.tres")
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/weapons/baby_beard_weapon_stats.tres")
 	temp.weapon_stats = temp_2 # Ranged Damage scaling 100% -> 75%
 	
-	temp = load("res://items/all/ball_and_chain/ball_and_chain_data.tres")
+	temp = load("res://items/all/00_base_game/ball_and_chain/ball_and_chain_data.tres")
 	temp.value = 78		# 75
 	
-	temp = load("res://items/all/bandana/bandana_data.tres")
+	temp = load("res://items/all/00_base_game/bandana/bandana_data.tres")
 	temp.value = 70		# 75
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/bandana-piercing_damage.tres")
 	temp.effects.insert(1, temp_2)
-	temp = load("res://items/all/bandana/bandana_effect_2.tres")
+	temp = load("res://items/all/00_base_game/bandana/bandana_effect_2.tres")
 	temp.value = -8		# -10 (-Damage%)
 	
-	temp = load("res://items/all/barricade/barricade_data.tres")
+	temp = load("res://items/all/00_base_game/barricade/barricade_data.tres")
 	temp.value = 63		# 75
-	temp_2 = load("res://items/all/barricade/barricade_effect_0.tres")
+	temp_2 = load("res://items/all/00_base_game/barricade/barricade_effect_0.tres")
 	temp.effects.erase(temp_2)
 	temp.effects.insert(1, temp_2)
 	temp_2.value = 4	# 3 (Knockback)
-	temp = load("res://items/all/barricade/barricade_effect_1.tres")
+	temp = load("res://items/all/00_base_game/barricade/barricade_effect_1.tres")
 	temp.value = 10		# 8
-	temp = load("res://items/all/barricade/barricade_effect_2.tres")
+	temp = load("res://items/all/00_base_game/barricade/barricade_effect_2.tres")
 	temp.value = -3		# -5 (Speed)
 	
-	temp = load("res://items/all/blood_donation/blood_donation_data.tres")
+	temp = load("res://items/all/00_base_game/blood_donation/blood_donation_data.tres")
 	temp.value = 40  # 50
 	
-	temp = load("res://items/all/bowler_hat/bowler_hat_data.tres")
+	temp = load("res://items/all/00_base_game/bowler_hat/bowler_hat_data.tres")
 	temp.value = 70  # 75
-	temp = load("res://items/all/bowler_hat/bowler_hat_effect_1.tres")
+	temp = load("res://items/all/00_base_game/bowler_hat/bowler_hat_effect_1.tres")
 	temp.value = 21  # 15 (Luck)
 	
-	temp = load("res://items/all/candle/candle_data.tres")
+	temp = load("res://items/all/00_base_game/candle/candle_data.tres")
 	temp.value = 42  # 65
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/candle_reduce_damage.tres")
 	temp.effects.insert(2, temp_2)
-	temp = load("res://items/all/candle/candle_effect_1.tres")
+	temp = load("res://items/all/00_base_game/candle/candle_effect_1.tres")
 	temp.value = 2   # 4 (Elemental Damage)
-	temp = load("res://items/all/candle/candle_effect_4.tres")
+	temp = load("res://items/all/00_base_game/candle/candle_effect_4.tres")
 	temp.key = "stat_attack_speed"
 	temp.value = -4  # -5 (Damage -> Attack Speed)
-	temp = load("res://items/all/candle/candle_effect_5.tres")
+	temp = load("res://items/all/00_base_game/candle/candle_effect_5.tres")
 	temp.value = 15		# 25 (Fog)
 
 	# Candy Bag
-#	temp = load("res://items/all/candy_bag/candy_bag_data.tres")
+#	temp = load("res://items/all/02_new_dawn/candy_bag/candy_bag_data.tres")
 #	temp.value = 74		# 70
-#	temp_2 = load("res://items/all/candy_bag/candy_bag_effect_1.tres")
+#	temp_2 = load("res://items/all/02_new_dawn/candy_bag/candy_bag_effect_1.tres")
 #	temp.effects.erase(temp_2) # Remove elite spawn chance
 #	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/candy_bag-enemy_damage.tres")
 #	temp.effects.push_back(temp_2) # Add 25% extra enemy damage for one wave
-#	temp = load("res://items/all/candy_bag/candy_bag_effect_0.tres")
+#	temp = load("res://items/all/02_new_dawn/candy_bag/candy_bag_effect_0.tres")
 #	temp.value = 5		# 8
 	
-	temp = load("res://items/all/chameleon/chameleon_data.tres")
+	temp = load("res://items/all/00_base_game/chameleon/chameleon_data.tres")
 	temp.tier = 1			# 2
 	temp.value = 51		# 70
 	temp.tags = [ "stat_dodge", "stand_still", "stat_luck" ]
-	temp = load("res://items/all/chameleon/chameleon_effect_0.tres")
+	temp = load("res://items/all/00_base_game/chameleon/chameleon_effect_0.tres")
 	temp.value = 4		# 3 (Dodge)
-	temp = load("res://items/all/chameleon/chameleon_effect_1.tres")
+	temp = load("res://items/all/00_base_game/chameleon/chameleon_effect_1.tres")
 	temp.key = "stat_luck"
 	temp.value = 50		# 20 Stand-still Dodge -> Stand-still Luck
 
-	temp = load("res://items/all/community_support/community_support_data.tres")
+	temp = load("res://items/all/00_base_game/community_support/community_support_data.tres")
 	temp.value = 70  # 75
 	
-	temp = load("res://items/all/crown/crown_data.tres")
+	temp = load("res://items/all/00_base_game/crown/crown_data.tres")
 	temp.value = 65  # 70
 	
 	# Fairy
-	temp = load("res://items/all/fairy/fairy_data.tres")
+	temp = load("res://items/all/00_base_game/fairy/fairy_data.tres")
 	temp.value = 88  # 85
 #	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/fairy_count_tier1s.tres")
 #	temp.effects.insert(1, temp_2)
-	temp = load("res://items/all/fairy/fairy_effect_1.tres")
+	temp = load("res://items/all/00_base_game/fairy/fairy_effect_1.tres")
 	temp.value = 2   # 1 (HP Regen Gained)
 	temp.nb_stat_scaled = 3 # 1 (Items Required)
 	temp.text_key = "NEW_EFFECT_GAIN_STAT_FOR_EVERY_DIFFERENT_STAT"
-	temp = load("res://items/all/fairy/fairy_effect_2.tres")
+	temp = load("res://items/all/00_base_game/fairy/fairy_effect_2.tres")
 	temp.key = "stat_max_hp"	# (-3 HP Regen -> -3 Max HP)
 	
 	# Fin
-	temp = load("res://items/all/fin/fin_data.tres")
+	temp = load("res://items/all/00_base_game/fin/fin_data.tres")
 	temp.value = 64		# 65
-	temp = load("res://items/all/fin/fin_effect_1.tres")
+	temp = load("res://items/all/00_base_game/fin/fin_effect_1.tres")
 	temp.value = 9		# 10 (Speed)
-	temp = load("res://items/all/fin/fin_effect_3.tres")
+	temp = load("res://items/all/00_base_game/fin/fin_effect_3.tres")
 	temp.value = -9		# -8 (Luck)
 	
 	# Glass Cannon
-	temp = load("res://items/all/glass_cannon/glass_cannon_data.tres")
+	temp = load("res://items/all/00_base_game/glass_cannon/glass_cannon_data.tres")
 	temp.value = 70		# 75
 	
 	# Ghost Outfit
-	temp = load("res://items/all/ghost_outfit/ghost_outfit_data.tres")
+	temp = load("res://items/all/02_new_dawn/ghost_outfit/ghost_outfit_data.tres")
 	temp.value = 77		# 80
-	temp = load("res://items/all/ghost_outfit/ghost_outfit_effect_4.tres")
+	temp = load("res://items/all/02_new_dawn/ghost_outfit/ghost_outfit_effect_4.tres")
 	temp.key = "stat_max_hp"
 	temp.value = -3 	# -3 Armor -> -3 HP
 	
 	# Honey
-	temp = load("res://items/all/honey/honey_data.tres")
+	temp = load("res://items/all/00_base_game/honey/honey_data.tres")
 	temp.value = 51		# 70
-	temp_2 = load("res://items/all/honey/effects/honey_effect_4.tres")
+	temp_2 = load("res://items/all/00_base_game/honey/effects/honey_effect_4.tres")
 	temp.effects.erase(temp_2) # Remove Dodge penalty
-	temp = load("res://items/all/honey/effects/honey_effect_2.tres")
+	temp = load("res://items/all/00_base_game/honey/effects/honey_effect_2.tres")
 	temp.value = 10		# 5 (Explosion Size)
-	temp = load("res://items/all/honey/effects/honey_effect_0.tres")
+	temp = load("res://items/all/00_base_game/honey/effects/honey_effect_0.tres")
 	temp.value = 2		# 3 (Ranged Damage)
-	temp = load("res://items/all/honey/effects/honey_effect_3.tres")
+	temp = load("res://items/all/00_base_game/honey/effects/honey_effect_3.tres")
 	temp.key = "stat_range"
 	temp.value = -20	# -3 Speed -> -20 Range
 	
-	temp = load("res://items/all/hunting_trophy/hunting_trophy_data.tres")
+	temp = load("res://items/all/00_base_game/hunting_trophy/hunting_trophy_data.tres")
 	temp.value = 60  # 55
 	
-	temp = load("res://items/all/improved_tools/improved_tools_data.tres")
+	temp = load("res://items/all/00_base_game/improved_tools/improved_tools_data.tres")
 	temp.value = 63	 # 70
 	
 	# Laser Turret
 	temp = load("res://entities/structures/turret/laser/laser_turret_stats.tres")
 	temp.crit_damage = 2.5	# 2.0
 	
-	temp = load("res://items/all/lucky_charm/lucky_charm_data.tres")
+	temp = load("res://items/all/00_base_game/lucky_charm/lucky_charm_data.tres")
 	temp.value = 70  # 75
 	
-	temp = load("res://items/all/peacock/peacock_data.tres")
+	temp = load("res://items/all/00_base_game/peacock/peacock_data.tres")
 	temp.value = 47  # 50
 	
-	temp = load("res://items/all/pile_of_books/pile_of_books_data.tres")
+	temp = load("res://items/all/00_base_game/pile_of_books/pile_of_books_data.tres")
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/pile_of_books_crit_note.tres")
 	temp.effects.append(temp_2)
 	
-	temp = load("res://items/all/plastic_explosive/plastic_explosive_data.tres")
+	temp = load("res://items/all/00_base_game/plastic_explosive/plastic_explosive_data.tres")
 	temp.value = 51		# 60
 	
-	temp = load("res://items/all/poisonous_tonic/poisonous_tonic_effect_3.tres")
+	temp = load("res://items/all/00_base_game/poisonous_tonic/poisonous_tonic_effect_3.tres")
 	temp.value = 27		# 15 (Range)
 
-	temp = load("res://items/all/power_generator/power_generator_data.tres")
+	temp = load("res://items/all/00_base_game/power_generator/power_generator_data.tres")
 	temp.value = 59		# 65
-	temp_2 = load("res://items/all/power_generator/power_generator_effect_2.tres")
+	temp_2 = load("res://items/all/00_base_game/power_generator/power_generator_effect_2.tres")
 	temp.effects.erase(temp_2) # Remove -Damage%
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/power_generator_2_max_hp_malus.tres")
 	temp.effects.push_back(temp_2) # -1 HP per 6% Speed
 
-	temp = load("items/all/rip_and_tear/rip_and_tear_data.tres")
+	temp = load("res://items/all/00_base_game/rip_and_tear/rip_and_tear_data.tres")
 	temp.value = 61		# 65
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/rip_sauce_clarify_effect.tres")
 	temp.effects.append(temp_2)
-	temp = load("items/all/rip_and_tear/rip_and_tear_stats.tres")
+	temp = load("res://items/all/00_base_game/rip_and_tear/rip_and_tear_stats.tres")
 	temp.crit_chance = 0.01  # 0 (Crit Chance)
-	temp = load("items/all/rip_and_tear/rip_and_tear_effect_1.tres")
+	temp = load("res://items/all/00_base_game/rip_and_tear/rip_and_tear_effect_1.tres")
 	temp.text_key = "new_effect_explode_on_death"
 	
-	temp = load("res://items/all/shackles/shackles_data.tres")
+	temp = load("res://items/all/00_base_game/shackles/shackles_data.tres")
 	temp.value = 88  # 80
-	temp = load("res://items/all/shackles/shackles_effect_3.tres")
+	temp = load("res://items/all/00_base_game/shackles/shackles_effect_3.tres")
 	temp.value = 88  # 80 (Range)
 
-	temp = load("res://items/all/shmoop/shmoop_data.tres")
+	temp = load("res://items/all/00_base_game/shmoop/shmoop_data.tres")
 	temp.value = 61  # 60
 	temp.tags = [ "stat_max_hp", "stat_lifesteal" ]
-	temp = load("res://items/all/shmoop/shmoop_effect_2.tres")
+	temp = load("res://items/all/00_base_game/shmoop/shmoop_effect_2.tres")
 	temp.key = "stat_lifesteal"		# Was HP Regen
 	
-	temp = load("res://items/all/statue/statue_data.tres")
+	temp = load("res://items/all/00_base_game/statue/statue_data.tres")
 	temp.value = 54  # 60
 	
-	temp = load("res://items/all/stone_skin/stone_skin_effect_2.tres")
+	temp = load("res://items/all/00_base_game/stone_skin/stone_skin_effect_2.tres")
 	temp.value = -7		# -6 (AtkSpd)
 	
-	temp = load("res://items/all/strange_book/strange_book_data.tres")
+	temp = load("res://items/all/00_base_game/strange_book/strange_book_data.tres")
 	temp.value = 60  # 70
 	
-	temp = load("res://items/all/tardigrade/tardigrade_data.tres")
+	temp = load("res://items/all/00_base_game/tardigrade/tardigrade_data.tres")
 	temp.value = 40  # 50
 	temp.tags.push_back("stat_dodge")
-	temp = load("res://items/all/tardigrade/tardigrade_effect_1.tres")
+	temp = load("res://items/all/00_base_game/tardigrade/tardigrade_effect_1.tres")
 	temp.text_key = "bm_effect_hit_protection"
 
-	temp = load("res://items/all/toolbox/toolbox_effect_1.tres")
+	temp = load("res://items/all/00_base_game/toolbox/toolbox_effect_1.tres")
 	temp.value = 7   # 6 (Engineering)
-	temp = load("res://items/all/toolbox/toolbox_effect_2.tres")
+	temp = load("res://items/all/00_base_game/toolbox/toolbox_effect_2.tres")
 	temp.value = -5  # -8 (Attack Speed)
 
 	# Triangle of Power
-	temp = load("res://items/all/triangle_of_power/triangle_of_power_data.tres")
+	temp = load("res://items/all/00_base_game/triangle_of_power/triangle_of_power_data.tres")
 	temp.tags = [ "stat_percent_damage", "stat_dodge" ]	# Added Dodge
-	temp = load("res://items/all/triangle_of_power/triangle_of_power_effect_2.tres")
+	temp = load("res://items/all/00_base_game/triangle_of_power/triangle_of_power_effect_2.tres")
 	temp.key = "stat_dodge"
 	temp.value = 4				# 1 Armor -> 4 Dodge
-	temp = load("res://items/all/triangle_of_power/triangle_of_power_effect_3.tres")
+	temp = load("res://items/all/00_base_game/triangle_of_power/triangle_of_power_effect_3.tres")
 	temp.text_key = "new_effect_on_hit"	
 	
 	# Tyler
 	temp = load("res://entities/structures/turret/tyler/tyler_stats.tres")
 	temp.scaling_stats = [ [ "stat_engineering", 1.0 ], [ "stat_elemental_damage", 1.0 ] ]	# 0.9, 0.9
 	
-	temp = load("res://items/all/vigilante_ring/vigilante_ring_data.tres")
+	temp = load("res://items/all/00_base_game/vigilante_ring/vigilante_ring_data.tres")
 	temp.value = 72  # 92
 	
-	temp = load("res://items/all/wandering_bot/wandering_bot_data.tres")
+	temp = load("res://items/all/00_base_game/wandering_bot/wandering_bot_data.tres")
 	temp.value = 38  # 60
 	
-	temp = load("res://items/all/warrior_helmet/warrior_helmet_data.tres")
+	temp = load("res://items/all/00_base_game/warrior_helmet/warrior_helmet_data.tres")
 	temp.value = 82		# 80
 	
-	temp = load("res://items/all/wheat/wheat_data.tres")
+	temp = load("res://items/all/00_base_game/wheat/wheat_data.tres")
 	temp.value = 82  # 85
-	temp = load("res://items/all/wheat/wheat_effect_3.tres")
+	temp = load("res://items/all/00_base_game/wheat/wheat_effect_3.tres")
 	temp.value = 15  # 10 (Harvesting)
 	
-	temp = load("res://items/all/wings/wings_effect_2.tres")
+	temp = load("res://items/all/00_base_game/wings/wings_effect_2.tres")
 	temp.value = 33  # 30 (Range)
 	
-	temp = load("res://items/all/wisdom/wisdom_data.tres")
+	temp = load("res://items/all/00_base_game/wisdom/wisdom_data.tres")
 	temp.value = 76  # 85
 	
 
 	## TIER-4 ITEMS ##
 	# Hourglass
-	temp = load("res://items/all/hourglass/hourglass_effect_2.tres")
+	temp = load("res://items/all/02_new_dawn/hourglass/hourglass_effect_2.tres")
 	temp.value = -90	# -100  !!! If changed, also change in dlc_1_data
 	temp.effect_sign = 3 # 1
 	temp.text_key = "BM_EFFECT_HP_START_NEXT_WAVE"
-	temp = load("res://items/all/hourglass/broken_hourglass_effect_2.tres")
+	temp = load("res://items/all/02_new_dawn/hourglass/broken_hourglass_effect_2.tres")
 	temp.value = -90	# -100  !!! If changed, also change in dlc_1_data
 	temp.effect_sign = 3 # 1
 	temp.text_key = "BM_EFFECT_HP_START_NEXT_WAVE"
 	
 	
 	# Diploma
-	temp = load("res://items/all/diploma/diploma_effect_2.tres")
+	temp = load("res://items/all/00_base_game/diploma/diploma_effect_2.tres")
 	temp.value = 60   # 50 (XP Gain)
 	
 	# Esty's Couch
-	temp = load("res://items/all/estys_couch/estys_couch_data.tres")
+	temp = load("res://items/all/00_base_game/estys_couch/estys_couch_data.tres")
 	temp.value = 90		# 100
 	temp.tags = [ "stat_hp_regeneration" ]	# Removed HP
 	
 	# Explosive Shells
-	temp = load("res://items/all/explosive_shells/explosive_shells_effect_1.tres")
+	temp = load("res://items/all/00_base_game/explosive_shells/explosive_shells_effect_1.tres")
 	temp.value = 45   # 60 (Explosion Damage)	
-	temp = load("res://items/all/explosive_shells/explosive_shells_effect_1b.tres")
+	temp = load("res://items/all/00_base_game/explosive_shells/explosive_shells_effect_1b.tres")
 	temp.value = 20   # 15 (Explosion Size)	
-	temp = load("res://items/all/explosive_shells/explosive_shells_effect_2.tres")
+	temp = load("res://items/all/00_base_game/explosive_shells/explosive_shells_effect_2.tres")
 	temp.key = "stat_armor"
 	temp.value = -1   # -15 Damage% -> -1 Armor
 	
@@ -1010,122 +1002,122 @@ func _ready()->void:
 	temp = load("res://entities/structures/turret/rocket/rocket_turret_stats.tres")
 	temp.damage = 28			# 25
 	temp.accuracy = 0.65	# 0.6
-	temp = load("res://items/all/turret_rocket/turret_rocket_data.tres")
+	temp = load("res://items/all/00_base_game/turret_rocket/turret_rocket_data.tres")
 	## THIS TOOLTIP IS HARDCODED
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/explosive_turret_size_text.tres")
 	temp.effects.push_back(temp_2) # Add explosion size text
 	
 	# Exoskeleton
-	temp = load("res://items/all/exoskeleton/exoskeleton_data.tres")
+	temp = load("res://items/all/00_base_game/exoskeleton/exoskeleton_data.tres")
 	temp.value = 95		# 90
 	
 	# Extra Stomach
-	temp = load("res://items/all/extra_stomach/extra_stomach_data.tres")
+	temp = load("res://items/all/00_base_game/extra_stomach/extra_stomach_data.tres")
 	temp.value = 105	# 100
 	temp.tags = [ "stat_max_hp", "consumable" ]	# (HP & Luck -> HP & Consumables)
 	
 	# Focus
-	temp = load("res://items/all/focus/focus_data.tres")
+	temp = load("res://items/all/00_base_game/focus/focus_data.tres")
 	temp.value = 104  # 110
-	temp = load("res://items/all/focus/focus_effect_2.tres")
+	temp = load("res://items/all/00_base_game/focus/focus_effect_2.tres")
 	temp.value = -4   # -3 (AtkSpd per weapon)
 	
 	# Gnome
-	temp = load("res://items/all/gnome/gnome_effect_1.tres")
+	temp = load("res://items/all/00_base_game/gnome/gnome_effect_1.tres")
 	temp.value = 12   # 10 (Melee Damage)	
-	temp = load("res://items/all/gnome/gnome_effect_2.tres")
+	temp = load("res://items/all/00_base_game/gnome/gnome_effect_2.tres")
 	temp.value = 8    # 10 (Elemental Damage)
-	temp = load("res://items/all/gnome/gnome_effect_3.tres")
+	temp = load("res://items/all/00_base_game/gnome/gnome_effect_3.tres")
 	temp.value = -25  # -20 (Range)
 	
 	# Gobbler's Hat
-	temp = load("res://items/all/evil_hat/evil_hat.tres")
+	temp = load("res://items/all/02_new_dawn/evil_hat/evil_hat.tres")
 	temp.value = 110	# 130
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/gobbler_hat-armor_malus.tres")
 	temp.effects.push_back(temp_2) # -2 Armor
-	temp = load("res://items/all/evil_hat/evil_hat_effect_0.tres")
+	temp = load("res://items/all/02_new_dawn/evil_hat/evil_hat_effect_0.tres")
 	temp.value = 50				# 70 (+Mat Drops)
-	temp = load("res://items/all/evil_hat/evil_hat_effect_1.tres")
+	temp = load("res://items/all/02_new_dawn/evil_hat/evil_hat_effect_1.tres")
 	temp.value = -8				# -15 (Speed)
-	temp = load("res://items/all/evil_hat/evil_hat_effect_2.tres")
+	temp = load("res://items/all/02_new_dawn/evil_hat/evil_hat_effect_2.tres")
 	temp.value = -5		# -10 (Dodge)
 	
 	# Greek Fire
-	temp = load("res://items/all/greek_fire/greek_fire_data.tres")
+	temp = load("res://items/all/00_base_game/greek_fire/greek_fire_data.tres")
 	temp.value = 105	# 100
-	temp = load("res://items/all/greek_fire/effects/greek_fire_effect_1.tres")
+	temp = load("res://items/all/00_base_game/greek_fire/effects/greek_fire_effect_1.tres")
 	temp.value = 20		# 75
 	
 	# Heavy Bullets
-	temp = load("res://items/all/heavy_bullets/heavy_bullets_data.tres")
+	temp = load("res://items/all/00_base_game/heavy_bullets/heavy_bullets_data.tres")
 	temp.value = 95   # 100
 	temp.tags = [ "stat_ranged_damage", "stat_percent_damage", "stat_crit_chance" ]
-	temp_2 = load("res://items/all/heavy_bullets/heavy_bullets_effect_5.tres")
+	temp_2 = load("res://items/all/00_base_game/heavy_bullets/heavy_bullets_effect_5.tres")
 	temp.effects.erase(temp_2)		 # -5% Crit -v
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/heavy_bullets_accuracy_malus.tres")
 	temp.effects.push_back(temp_2) # -30% Accuracy
-	temp = load("res://items/all/heavy_bullets/heavy_bullets_effect_3.tres")
+	temp = load("res://items/all/00_base_game/heavy_bullets/heavy_bullets_effect_3.tres")
 	temp.key = "stat_crit_chance"
 	temp.value = 5   # 10 Range -> 5% Crit Chance
 
 	# Jetpack
-	temp = load("res://items/all/jetpack/jetpack_data.tres")
+	temp = load("res://items/all/00_base_game/jetpack/jetpack_data.tres")
 	temp.value = 96  # 100
-	temp = load("res://items/all/jetpack/jetpack_effect_3.tres")
+	temp = load("res://items/all/00_base_game/jetpack/jetpack_effect_3.tres")
 	temp.value = -3  # -5 (HP)
 
 	# Lucky Coin
-	temp = load("res://items/all/lucky_coin/lucky_coin_data.tres")
+	temp = load("res://items/all/00_base_game/lucky_coin/lucky_coin_data.tres")
 	temp.value = 70  # 105
-	temp = load("res://items/all/lucky_coin/lucky_coin_effect_2.tres")
+	temp = load("res://items/all/00_base_game/lucky_coin/lucky_coin_effect_2.tres")
 	temp.value = -1  # -2 (Armor)
 
 	# Mammoth
-	temp = load("res://items/all/mammoth/mammoth_data.tres")
+	temp = load("res://items/all/00_base_game/mammoth/mammoth_data.tres")
 	temp.value = 115 # 110
-	temp = load("res://items/all/mammoth/mammoth_effect_1.tres")
+	temp = load("res://items/all/00_base_game/mammoth/mammoth_effect_1.tres")
 	temp.value = 17  # 20 (Melee Damage)
-	temp = load("res://items/all/mammoth/mammoth_effect_2.tres")
+	temp = load("res://items/all/00_base_game/mammoth/mammoth_effect_2.tres")
 	temp.value = 4   # 5 (HP Regen)	
-	temp = load("res://items/all/mammoth/mammoth_effect_4.tres")
+	temp = load("res://items/all/00_base_game/mammoth/mammoth_effect_4.tres")
 	temp.value = -5  # -3 (Speed)	
 
 	# Medikit
-	temp = load("res://items/all/medikit/medikit_data.tres")
+	temp = load("res://items/all/00_base_game/medikit/medikit_data.tres")
 	temp.value = 105 # 95
-	temp = load("res://items/all/medikit/medikit_effect_1.tres")
+	temp = load("res://items/all/00_base_game/medikit/medikit_effect_1.tres")
 	temp.value = 4   # 10 (HP Regen)
 	
 	# Night Goggles
-	temp = load("res://items/all/night_goggles/night_goggles_data.tres")
+	temp = load("res://items/all/00_base_game/night_goggles/night_goggles_data.tres")
 	temp.value = 87  # 95
-	temp = load("res://items/all/night_goggles/night_goggles_effect_1.tres")
+	temp = load("res://items/all/00_base_game/night_goggles/night_goggles_effect_1.tres")
 	temp.value = 14  # 15 (Crit Chance)
-	temp = load("res://items/all/night_goggles/night_goggles_effect_2.tres")
+	temp = load("res://items/all/00_base_game/night_goggles/night_goggles_effect_2.tres")
 	temp.value = 80  # 50 (Range)
-	temp = load("res://items/all/night_goggles/night_goggles_effect_3.tres")
+	temp = load("res://items/all/00_base_game/night_goggles/night_goggles_effect_3.tres")
 	temp.key = "stat_speed"
 	temp.value = -4  # -3 HP -> -4 Speed
 
 	# Octopus
-	temp = load("res://items/all/octopus/octopus_data.tres")
+	temp = load("res://items/all/00_base_game/octopus/octopus_data.tres")
 	temp.value = 110 # 105
 	
 	# Potato
-	temp = load("res://items/all/potato/potato_data.tres")
+	temp = load("res://items/all/00_base_game/potato/potato_data.tres")
 	temp.value = 100 # 95
 	
 	# Regeneration Potion
-	temp = load("res://items/all/potion/potion_effect_2.tres")
+	temp = load("res://items/all/00_base_game/potion/potion_effect_2.tres")
 	temp.value = 4   # 3 (HP Regen)
 	
 	# Retro's Hoodie
-	temp = load("res://items/all/retromations_hoodie/retromations_hoodie_effect_0.tres")
+	temp = load("res://items/all/00_base_game/retromations_hoodie/retromations_hoodie_effect_0.tres")
 	temp.value = 3   # 2 (AtkSpd per
 	temp.nb_stat_scaled = 2 # 1  per Dodge)
 	
 	# Ricochet & adjacent changes
-	temp = load("res://items/all/ricochet/ricochet_effect_1.tres")
+	temp = load("res://items/all/00_base_game/ricochet/ricochet_effect_1.tres")
 	temp.text_key = "new_effect_bouncing"
 	temp = load("res://weapons/ranged/chain_gun/4/chain_gun_4_stats.tres")
 	temp.bounce_dmg_reduction = 0.3 # 0.5
@@ -1205,23 +1197,23 @@ func _ready()->void:
 	temp.bounce_dmg_reduction = 0.3 # 0.5
 	
 	# Robot Arm
-	temp = load("res://items/all/robot_arm/robot_arm_data.tres")
+	temp = load("res://items/all/00_base_game/robot_arm/robot_arm_data.tres")
 	temp.value = 92		# 100
 	
 	# Scapegoat
-	temp = load("res://items/all/scapegoat/scapegoat.tres")
+	temp = load("res://items/all/03_paws_n_claws/scapegoat/scapegoat.tres")
 	temp.value = 100	# 110
 	
 	# Spider
-	temp = load("res://items/all/spider/spider_data.tres")
+	temp = load("res://items/all/00_base_game/spider/spider_data.tres")
 	temp.value = 102	# 110
-	temp = load("res://items/all/spider/spider_effect_1.tres")
+	temp = load("res://items/all/00_base_game/spider/spider_effect_1.tres")
 	temp.value = 8		# 12 (Damage%)
-	temp = load("res://items/all/spider/spider_effect_2.tres")
+	temp = load("res://items/all/00_base_game/spider/spider_effect_2.tres")
 	temp.value = 8		# 6 (Atk Speed for Diff Weapons)	
 
 	# Wolf Helm
-	temp = load("res://items/all/wolf_helmet/wolf_helmet_data.tres")
+	temp = load("res://items/all/00_base_game/wolf_helmet/wolf_helmet_data.tres")
 	temp.value = 95		# 90
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/wolf_helm_malus.tres")
 	temp.effects.push_back(temp_2)  # -5 Harvesting
@@ -2076,9 +2068,9 @@ func _ready()->void:
 	temp.banned_upgrades.push_back("upgrade_lifesteal")
 	
 	# Crazy
-	temp = load("res://items/characters/crazy/crazy_data.tres")
-	temp_2 = load("res://items/characters/crazy/crazy_effect_3.tres")
-	temp.effects.erase(temp_2) # Remove starting Knife
+#	temp = load("res://items/characters/crazy/crazy_data.tres")
+#	temp_2 = load("res://items/characters/crazy/crazy_effect_3.tres")
+#	temp.effects.erase(temp_2) # Remove starting Knife
 	temp = load("res://items/characters/crazy/crazy_effect_4.tres")
 	temp.value = -15 # -30 (Dodge)
 	temp = load("res://items/characters/crazy/crazy_effect_5.tres")
@@ -2112,8 +2104,8 @@ func _ready()->void:
 	temp = load("res://items/characters/engineer/engineer_effect_1.tres")
 	temp.value = 6  # 10 (Base Engineering)
 	temp = load("res://items/characters/engineer/engineer_data.tres")
-	temp_2 = load("res://items/characters/engineer/engineer_effect_2.tres")
-	temp.effects.erase(temp_2) # Remove starting Wrench
+#	temp_2 = load("res://items/characters/engineer/engineer_effect_2.tres")
+#	temp.effects.erase(temp_2) # Remove starting Wrench
 	temp_2 = load("res://items/characters/engineer/engineer_effect_4.tres")
 	temp.effects.erase(temp_2) # Remove original All-Damage Malus
 	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/engineer_elemental_damage_malus.tres")
@@ -2132,16 +2124,13 @@ func _ready()->void:
 	temp.value = 11   # 12 (Starting Trees)
 
 	# Farmer
-	temp = load("res://items/characters/farmer/farmer_data.tres")
-	temp_2 = load("res://mods-unpacked/DarkTwinge-BalanceMod/effects/farmer_starting_garden.tres")
-	temp.effects.push_back(temp_2) # Starts with Garden
-	temp_2 = load("res://items/characters/farmer/farmer_effect_3.tres")
-	temp.effects.erase(temp_2) # Re-order to put downside at the end
-	temp.effects.push_back(temp_2)
+#	temp_2 = load("res://items/characters/farmer/farmer_effect_3.tres")
+#	temp.effects.erase(temp_2) # Re-order to put downside at the end
+#	temp.effects.push_back(temp_2)
 	
 	# Fisher
-	temp = load("res://items/characters/fisherman/fisherman_effect_0b.tres")
-	temp.value = 8		# 5 (HP)
+#	temp = load("res://items/characters/fisherman/fisherman_effect_0b.tres")
+#	temp.value = 8		# 5 (HP)
 	
 	# Gladiator
 	temp = load("res://items/characters/gladiator/gladiator_data.tres")
@@ -2243,8 +2232,8 @@ func _ready()->void:
 	# Ranger
 	temp = load("res://items/characters/ranger/ranger_data.tres")
 	temp.banned_upgrades.push_back("upgrade_melee_damage")
-	temp_2 = load("res://items/characters/ranger/ranger_effect_3.tres")
-	temp.effects.erase(temp_2) # Remove starting Pistol
+#	temp_2 = load("res://items/characters/ranger/ranger_effect_3.tres")
+#	temp.effects.erase(temp_2) # Remove starting Pistol
 	temp = load("res://items/characters/ranger/ranger_effect_5.tres")
 	temp.text_key = "new_effect_no_melee_weapons"
 
@@ -2296,9 +2285,9 @@ func _ready()->void:
 	temp.value = -20				# -100 (Consumable Heal)
 	
 	# Wildling
-	temp = load("res://items/characters/wildling/wildling_data.tres")
-	temp_2 = load("res://items/characters/wildling/wildling_effect_2.tres")
-	temp.effects.erase(temp_2) # Remove starting Stick
+#	temp = load("res://items/characters/wildling/wildling_data.tres")
+#	temp_2 = load("res://items/characters/wildling/wildling_effect_2.tres")
+#	temp.effects.erase(temp_2) # Remove starting Stick
 	
 	# Wounded
 	temp = load("res://items/characters/wounded/wounded_data.tres")

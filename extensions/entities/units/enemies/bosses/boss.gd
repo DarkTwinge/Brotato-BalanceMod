@@ -1,4 +1,4 @@
-extends "res://entities/units/enemies/boss/boss.gd"
+extends "res://entities/units/enemies/bosses/boss.gd"
 
 # Increase Elite HP for Waves 17-19
 func init(zone_min_pos: Vector2, zone_max_pos: Vector2, players_ref: Array = [], entity_spawner_ref = null) -> void :

@@ -2,45 +2,6 @@ extends "res://singletons/run_data.gd"
 
 var bm_player_index: = 0
 
-# Added set bonus for One-armed
-func update_sets(player_index: int) -> void :
-	var player_data = players_data[player_index]
-	var active_set_effects = player_data.active_set_effects
-	var active_sets = player_data.active_sets
-
-	for effect in active_set_effects:
-		effect[1].unapply(player_index)
-
-	active_sets.clear()
-	active_set_effects.clear()
-
-	var weapons: = get_player_weapons(player_index)
-	for weapon in weapons:
-		for set in weapon.sets:
-			if get_player_effect_bool(Keys.all_weapons_count_for_sets_hash, player_index):
-				active_sets[set.my_id_hash] = weapons.size()
-			elif active_sets.has(set.my_id_hash):
-				active_sets[set.my_id_hash] += 1
-			else:
-				active_sets[set.my_id_hash] = 1
-				### Treats One-armed as having a 3-set Bonus, except for Legendary weapons
-				var current_character = get_player_character(player_index)
-				if current_character.my_id_hash == Keys.generate_hash("character_one_arm") and not set.my_id_hash == Keys.generate_hash("set_legendary"):
-				#if current_character.my_id_hash == Keys.character_one_arm_hash and not set.my_id_hash == set_legendary_hash:
-					active_sets[set.my_id_hash] = 3	
-				##				
-
-	for key in active_sets:
-		assert (key is int)
-		if active_sets[key] >= 2:
-			var set = ItemService.get_set(key)
-			var set_effects = set.set_bonuses[min(active_sets[key] - 2, set.set_bonuses.size() - 1)]
-
-			for effect in set_effects:
-				effect.apply(player_index)
-				active_set_effects.push_back([key, effect])
-
-
 # Changes effect of King's abilities to be unique weapons
 func update_tier_iv_weapon_bonuses(player_index: int) -> void :
 	var effects: = get_player_effects(player_index)

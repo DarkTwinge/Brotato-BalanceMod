@@ -1,7 +1,11 @@
 extends "res://weapons/weapon.gd"
 
 func on_weapon_hit_something(_thing_hit: Node, damage_dealt: int, hitbox: Hitbox) -> void :
-	RunData.add_weapon_dmg_dealt(weapon_pos, damage_dealt, _parent.player_index)
+	if damage_tracking_key_hash == Keys.empty_hash:
+		RunData.add_weapon_dmg_dealt(weapon_pos, damage_dealt, _parent.player_index)
+	else:
+		RunData.add_tracked_value(_parent.player_index, damage_tracking_key_hash, damage_dealt)
+
 	if hitbox == null:
 		return
 	var attack_id: = hitbox.player_attack_id

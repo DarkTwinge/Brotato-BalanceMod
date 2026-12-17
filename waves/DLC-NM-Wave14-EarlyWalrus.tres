@@ -1,7 +1,7 @@
 [gd_resource type="Resource" load_steps=3 format=2]
 
 [ext_resource path="res://zones/wave_group_data.gd" type="Script" id=1]
-[ext_resource path="res://dlcs/dlc_1/zones/abyss/014/unit_4_walrus.tres" type="Resource" id=2]
+[ext_resource path="res://zones/zone_2_abyss/014/unit_4_walrus.tres" type="Resource" id=2]
 
 [resource]
 script = ExtResource( 1 )
