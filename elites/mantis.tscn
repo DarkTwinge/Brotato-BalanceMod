@@ -1,14 +1,14 @@
 [gd_scene load_steps=13 format=2]
 
 [ext_resource path="res://projectiles/slash/slash_projectile.tscn" type="PackedScene" id=1]
-[ext_resource path="res://entities/units/enemies/mantis/mantis.png" type="Texture" id=2]
-[ext_resource path="res://entities/units/enemies/mantis/mantis.gd" type="Script" id=3]
-[ext_resource path="res://entities/units/enemies/boss/boss.tscn" type="PackedScene" id=4]
+[ext_resource path="res://entities/units/enemies/crash_zone/elites/mantis/mantis.png" type="Texture" id=2]
+[ext_resource path="res://entities/units/enemies/crash_zone/elites/mantis/mantis.gd" type="Script" id=3]
+[ext_resource path="res://entities/units/enemies/bosses/boss.tscn" type="PackedScene" id=4]
 [ext_resource path="res://entities/units/enemies/attack_behaviors/enemy_charge_prep_animation.tres" type="Animation" id=5]
 [ext_resource path="res://entities/units/enemies/attack_behaviors/shooting_attack_behavior.gd" type="Script" id=6]
-[ext_resource path="res://entities/units/enemies/boss/boss_state.tscn" type="PackedScene" id=7]
+[ext_resource path="res://entities/units/enemies/bosses/boss_state.tscn" type="PackedScene" id=7]
 [ext_resource path="res://entities/units/enemies/attack_behaviors/charging_attack_behavior.gd" type="Script" id=8]
-[ext_resource path="res://entities/units/enemies/mantis/mantis_stats.tres" type="Resource" id=9]
+[ext_resource path="res://entities/units/enemies/crash_zone/elites/mantis/mantis_stats.tres" type="Resource" id=9]
 
 [sub_resource type="CircleShape2D" id=4]
 radius = 24.0
@@ -23,8 +23,12 @@ radius = 40.0
 script = ExtResource( 3 )
 can_be_boosted = false
 stats = ExtResource( 9 )
+flash_shield_mat = null
 enemy_id = "mantis"
-is_elite = true
+evolution_meca = null
+evolution_mutant = null
+_is_mutant = false
+_is_meca = false
 
 [node name="Sprite" parent="Animation" index="0"]
 position = Vector2( 0, -64 )
@@ -56,6 +60,7 @@ max_range = 99999
 number_projectiles = 3
 projectile_spread = 1.5
 projectile_spawn_spread = 300
+aim_from_unit = true
 projectile_spawn_only_on_borders = true
 constant_spread = true
 
@@ -79,13 +84,14 @@ attack_anim_speed = 1.0
 base_direction_randomization = 0.0
 base_direction_constant_spread = false
 alternate_between_base_direction_spread = false
-random_direction = true
 number_projectiles = 6
 projectile_spread = 1.1
 spawn_projectiles_on_target = false
 projectile_spawn_spread = 500
+aim_from_unit = true
 projectile_spawn_only_on_borders = true
 specific_degrees_spawns = [  ]
+use_specific_angle = false
 constant_spread = true
 constant_spread_rand_base_pos = 0.0
 atleast_one_projectile_on_target = false
@@ -93,8 +99,18 @@ shoot_towards_unit = false
 shoot_in_unit_direction = false
 shoot_away_from_unit = false
 shoot_from_proj_pos_towards_player = false
+random_rotation = 0.0
 rotate_projectile = true
 delete_projectile_on_death = false
+parallel_slashes = false
+parallel_spacing = 40.0
+parallel_angle_offset = 0.0
+scale_projectiles_with_count = false
+min_projectile_scale = 0.5
+forward_spawn_offset = 0.0
+use_transform_offset = false
+move_locked = false
+recovery_cooldown = 0
 
 [node name="State1" parent="States" index="0" instance=ExtResource( 7 )]
 hp_start = 0.6
@@ -106,6 +122,8 @@ script = ExtResource( 8 )
 cooldown = 75.0
 max_cd_randomization = 0
 max_range = 2000
+range_X = -1
+range_Y = -1
 ;; 0.7
 charge_duration = 0.85
 ;; 800.0
@@ -115,6 +133,7 @@ target = 0
 rand_target_size = -1
 only_positions_in_target_direction = false
 scale_charge_duration_with_range = false
+recovery_duration = 0.05
 
 [node name="LifeBar" parent="." index="13"]
 margin_top = -112.0

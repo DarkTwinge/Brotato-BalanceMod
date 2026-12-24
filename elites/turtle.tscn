@@ -1,13 +1,13 @@
 [gd_scene load_steps=12 format=2]
 
-[ext_resource path="res://entities/units/enemies/boss/boss.tscn" type="PackedScene" id=1]
-[ext_resource path="res://dlcs/dlc_1/enemies/turtle/turtle.png" type="Texture" id=2]
+[ext_resource path="res://entities/units/enemies/bosses/boss.tscn" type="PackedScene" id=1]
+[ext_resource path="res://entities/units/enemies/abyss/elites/turtle/turtle.png" type="Texture" id=2]
 [ext_resource path="res://entities/units/movement_behaviors/target_rand_pos_around_player_movement_behavior.gd" type="Script" id=3]
-[ext_resource path="res://dlcs/dlc_1/enemies/turtle/turtle.gd" type="Script" id=4]
+[ext_resource path="res://entities/units/enemies/abyss/elites/turtle/turtle.gd" type="Script" id=4]
 [ext_resource path="res://projectiles/slash/slash_projectile.tscn" type="PackedScene" id=5]
 [ext_resource path="res://entities/units/enemies/attack_behaviors/shooting_attack_behavior.gd" type="Script" id=6]
-[ext_resource path="res://entities/units/enemies/boss/boss_state.tscn" type="PackedScene" id=7]
-[ext_resource path="res://dlcs/dlc_1/enemies/turtle/turtle_stats.tres" type="Resource" id=8]
+[ext_resource path="res://entities/units/enemies/bosses/boss_state.tscn" type="PackedScene" id=7]
+[ext_resource path="res://entities/units/enemies/abyss/elites/turtle/turtle_stats.tres" type="Resource" id=8]
 
 [sub_resource type="CircleShape2D" id=1]
 radius = 80.0562
@@ -22,7 +22,12 @@ radius = 48.0937
 script = ExtResource( 4 )
 can_be_boosted = false
 stats = ExtResource( 8 )
-is_elite = true
+flash_shield_mat = null
+enemy_id = "turtle"
+evolution_meca = null
+evolution_mutant = null
+_is_mutant = false
+_is_meca = false
 
 [node name="Sprite" parent="Animation" index="0"]
 position = Vector2( 0, -40 )
@@ -67,6 +72,7 @@ spawn_projectiles_on_target = true
 projectile_spawn_spread = 725
 projectile_spawn_only_on_borders = true
 specific_degrees_spawns = [  ]
+use_specific_angle = false
 constant_spread = true
 constant_spread_rand_base_pos = 3.14
 atleast_one_projectile_on_target = false
@@ -77,6 +83,15 @@ shoot_from_proj_pos_towards_player = true
 random_rotation = 0.0
 rotate_projectile = true
 delete_projectile_on_death = false
+parallel_slashes = false
+parallel_spacing = 40.0
+parallel_angle_offset = 0.0
+scale_projectiles_with_count = false
+min_projectile_scale = 0.5
+forward_spawn_offset = 0.0
+use_transform_offset = false
+move_locked = false
+recovery_cooldown = 0
 
 [node name="State1" parent="States" index="0" instance=ExtResource( 7 )]
 hp_start = 0.6

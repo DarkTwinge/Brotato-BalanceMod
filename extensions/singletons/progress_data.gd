@@ -93,29 +93,32 @@ func check_for_available_dlcs() -> void :
 		
 		## WAVE CHANGES ##
 		# Find all waves with Stargazers, Pufferfish, and Vampire Squid to replace them with my versions
-##		for dlc in available_dlcs:
-##			for zone in dlc.zones:
-##				for wave in zone.waves_data:
-##					for group in wave.groups_data:
-##						for unit in group.wave_units_data:
-							#print(unit.unit_scene.get_path())
-##							if unit.unit_scene.get_path() == "res://entities/units/enemies/abyss/basic/stargazer/stargazer.tscn":
-##								unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/stargazer.tscn")
-##							elif unit.unit_scene.get_path() == "res://entities/units/enemies/abyss/basic/scaled_stargazer/scaled_stargazer.tscn":
-##								unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/scaled_stargazer.tscn")
-##							elif unit.unit_scene.get_path() == "res://entities/units/enemies/abyss/basic/pufferfish/pufferfish.tscn":
-##								unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/pufferfish.tscn")
-##							elif unit.unit_scene.get_path() == "res://entities/units/enemies/abyss/basic/vampire_squid/vampire_squid.tscn":
-##								unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/vampire_squid.tscn")
-##				for unit in zone.endless_enemy_scenes:
-##					if unit.get_path() == "res://entities/units/enemies/abyss/basic/stargazer/stargazer.tscn":
-##						unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/stargazer.tscn")
-##					elif unit.get_path() == "res://entities/units/enemies/abyss/basic/scaled_stargazer/scaled_stargazer.tscn":
-##						unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/scaled_stargazer.tscn")
-##					elif unit.get_path() == "res://entities/units/enemies/abyss/basic/pufferfish/pufferfish.tscn":
-##						unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/pufferfish.tscn")
-##					elif unit.get_path() == "res://entities/units/enemies/abyss/basic/vampire_squid/vampire_squid.tscn":
-##						unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/vampire_squid.tscn")
+		#for dlc in available_dlcs:
+#		var dlc = ItemService.get_dlc_data_by_id("abyssal_terrors")
+#
+#		for zone in dlc.zones:
+#			print(zone)
+#			for wave in zone.waves_data:
+#				for group in wave.groups_data:
+#					for unit in group.wave_units_data:
+#						#print(unit.unit_scene.get_path())
+#						if unit.unit_scene.get_path() == "res://entities/units/enemies/abyss/basic/stargazer/stargazer.tscn":
+#							unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/stargazer.tscn")
+#						elif unit.unit_scene.get_path() == "res://entities/units/enemies/abyss/basic/scaled_stargazer/scaled_stargazer.tscn":
+#							unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/scaled_stargazer.tscn")
+#						elif unit.unit_scene.get_path() == "res://entities/units/enemies/abyss/basic/pufferfish/pufferfish.tscn":
+#							unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/pufferfish.tscn")
+#						elif unit.unit_scene.get_path() == "res://entities/units/enemies/abyss/basic/vampire_squid/vampire_squid.tscn":
+#							unit.unit_scene = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/vampire_squid.tscn")
+#			for unit in zone.endless_enemy_scenes:
+#				if unit.get_path() == "res://entities/units/enemies/abyss/basic/stargazer/stargazer.tscn":
+#					unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/stargazer.tscn")
+#				elif unit.get_path() == "res://entities/units/enemies/abyss/basic/scaled_stargazer/scaled_stargazer.tscn":
+#					unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/scaled_stargazer.tscn")
+#				elif unit.get_path() == "res://entities/units/enemies/abyss/basic/pufferfish/pufferfish.tscn":
+#					unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/pufferfish.tscn")
+#				elif unit.get_path() == "res://entities/units/enemies/abyss/basic/vampire_squid/vampire_squid.tscn":
+#					unit = load("res://mods-unpacked/DarkTwinge-BalanceMod/enemies/vampire_squid.tscn")
 		
 		# Wave 7, NM
 		temp = load("res://zones/zone_2_abyss/007/wave_7.tres")

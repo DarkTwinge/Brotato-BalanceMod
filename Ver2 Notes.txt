@@ -950,3 +950,9 @@ What if Hiking Pole gave a lot more Range with Tier-1, and maybe less at higher 
 	"Also, was waiting until I found another cursed Ball & Chain to report this, but here we go. While I fully sympathize with the cursed version of this item being ridiculous in how much it scales, I remember this being a notoriously finicky item to tinker with, given how many cooldown bugs there were during its development. And in changing its scaling, it appears you have replicated some of those issues again. See below screenshots where the B&C tooltip clearly contradicts its actual effect.
 https://steamcommunity.com/sharedfiles/filedetails/?id=3816193493
 https://steamcommunity.com/sharedfiles/filedetails/?id=3816193627"
+
+
+
+---------------------
+
+Machien Gun sfx quieter?

@@ -77,7 +77,8 @@ func _init(modLoader = ModLoader):
 	ModLoaderMod.install_script_extension(BALMOD_DIR_E + "visual_effects/floating_text/floating_text_manager.gd")
 
 	# Adds another arg to explosions so they can also show the size
-	ModLoaderMod.install_script_extension(BALMOD_DIR_E + "effects/weapons/exploding_effect.gd")
+##NEWTODO: Why doesn't this work now, even if I just use the vanilla code.  Maybe re-check with a game update to make sure it didn't change between versions.
+#	ModLoaderMod.install_script_extension(BALMOD_DIR_E + "effects/weapons/exploding_effect.gd")
 	ModLoaderMod.install_script_extension(BALMOD_DIR_E + "effects/items/item_exploding_effect.gd")
 	
 	# Tweak Incendiary Turret scaling -- was causing crashes when hover Bull, Glutton character select; try again sometime
